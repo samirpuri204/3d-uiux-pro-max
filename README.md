@@ -69,8 +69,9 @@ is packaged (`3dpm skill`).
 | `exports/` | CSV / JSON / top-100 / summary |
 | `dashboard/index.html` | Self-contained dashboard |
 | `design-system/` | Generated per-project document sets |
-| `tests/` | 87 tests |
+| `tests/` | 144 tests |
 | `docs/IMPLEMENTATION_REPORT.md` | What was built, verified numbers, limitations |
+| `docs/AUDIT_REPORT.md` | Audit: bugs found/fixed, security checks, remaining gaps |
 
 ## Architecture
 
@@ -95,7 +96,8 @@ galleries ──► discovery adapters ──► ReferenceStore (dedupe on canon
 ## Commands
 
 ```
-gate       asset gate: supplied / missing / questions to ask
+gate       asset gate (context-aware): required / recommended / optional / n-a
+queue      resumable analysis queue: enqueue | run | status | retry | skip
 intake     ready-to-send message asking the user to upload assets
 plan       plan + MASTER.md, SCENE_PLAN.md, ASSETS.md, MOTION.md, PERFORMANCE.md, ANTI_SLOP.md, tokens
 docs       documents only (alias of plan)
@@ -132,7 +134,10 @@ Protocol: newline-delimited JSON-RPC 2.0 over stdio, no dependencies.
 ## Tests
 
 ```bash
-.venv/bin/python -m pytest          # 87 tests, ~6s, no network
+.venv/bin/python -m pytest          # 144 tests, ~18s, no network
+.venv/bin/python -m engine.cli queue enqueue --limit 20
+.venv/bin/python -m engine.cli queue run --jobs 3 --per-site-timeout 45
+.venv/bin/python -m engine.cli refs "cinematic product" --type website --explain
 ```
 
 ## Honest limits

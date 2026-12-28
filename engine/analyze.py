@@ -66,7 +66,7 @@ def _alarm(_signum, _frame):
 
 
 def run(limit: int | None, only_pending: bool, viewports, reduced_motion,
-        settle_ms: int, per_site_timeout: int = 0):
+        settle_ms: int, per_site_timeout: int = 0, ref_ids: list[str] | None = None):
     paths.ensure_dirs()
     from .teardown import TeardownEngine, VIEWPORTS
     if viewports:
@@ -76,7 +76,10 @@ def run(limit: int | None, only_pending: bool, viewports, reduced_motion,
     engine = TeardownEngine(settle_ms=settle_ms)
     store = ReferenceStore()
     targets = [r for r in store.all()
-               if (not only_pending or r["status"] in ("pending", "verified"))]
+               if (not only_pending or r["status"] in ("pending", "verified", "queued"))]
+    if ref_ids:
+        wanted = set(ref_ids)
+        targets = [r for r in targets if r["id"] in wanted]
     if limit:
         targets = targets[:limit]
     done = 0

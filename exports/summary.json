@@ -1,40 +1,53 @@
 {
-  "generated_at": "2026-12-28T15:49:28.141390+00:00",
-  "total": 1179,
+  "generated_from": "engine.stats.compute",
+  "total": 1183,
+  "active": 1179,
+  "by_status": {
+    "rejected": 4,
+    "analyzed": 38,
+    "pending": 1141
+  },
   "by_type": {
     "website": 641,
     "community-demo": 341,
     "experiment": 197
   },
-  "by_source": {
-    "threejsai": 21,
-    "curated_studios": 29,
-    "threejsresources": 14,
-    "godly": 24,
-    "savedesign": 3,
-    "webmotion3d": 1,
-    "mesh3d": 549,
-    "threejs_community": 341,
-    "mesh3d_experiments": 197
+  "by_type_all": {
+    "website": 645,
+    "community-demo": 341,
+    "experiment": 197
   },
   "by_classification": {
     "video-3d": 3,
     "real-time-webgl": 25,
     "unknown": 1151
   },
+  "unique_canonical_urls": 1183,
+  "duplicate_records": 0,
+  "unique_hosts": 1096,
+  "websites": 641,
+  "community_demos": 341,
+  "experiments": 197,
+  "product_showcases": 0,
+  "component_examples": 0,
+  "tutorials": 0,
+  "pending": 1141,
+  "inspected": 38,
+  "scored": 38,
+  "unscored": 1141,
+  "high_quality": 0,
+  "failed": 0,
+  "rejected": 4,
+  "needs_review": 0,
+  "with_description": 759,
+  "avg_score": 69.6,
   "by_tier": {
-    "unscored": 1151,
+    "untiered": 10,
     "C": 20,
     "B": 8
   },
-  "by_status": {
-    "analyzed": 38,
-    "pending": 1141
-  },
-  "analyzed": 38,
-  "avg_score": 69.6,
-  "with_description": 759,
-  "unique_hosts": 1096,
+  "_invariant_ok": true,
+  "generated_at": "2026-12-28T16:18:08.839024+00:00",
   "patterns": 62,
   "resources": 18
 }

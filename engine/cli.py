@@ -267,9 +267,57 @@ def cmd_analyze(args) -> int:
     from .analyze import run
     report = run(args.limit, only_pending=not args.all, viewports=args.viewports,
                  reduced_motion=not args.no_reduced_motion, settle_ms=args.settle_ms,
-                 per_site_timeout=args.per_site_timeout)
+                 per_site_timeout=args.per_site_timeout, ref_ids=args.ids or None)
     _print_json(report)
     return 0
+
+
+def cmd_queue(args) -> int:
+    from .queue import WorkQueue, enqueue_pending
+    from .store import ReferenceStore
+    q = WorkQueue()
+    sub = args.queue_cmd
+    if sub == "status":
+        _print_json(q.stats())
+        return 0
+    if sub == "enqueue":
+        if args.ids:
+            res = q.enqueue(args.ids, priority=args.priority or 0)
+        else:
+            res = enqueue_pending(ReferenceStore(), limit=args.limit or 50,
+                                  reference_types=args.types or None, queue=q)
+        _print_json(res)
+        return 0
+    if sub == "retry":
+        print(json.dumps(q.retry(args.job_id)))
+        return 0
+    if sub == "skip":
+        print(json.dumps(q.skip(args.job_id)))
+        return 0
+    if sub == "run":
+        from .analyze import run as analyze_run
+        from .store import ReferenceStore
+        claimed = q.claim(limit=args.jobs or 1)
+        if not claimed:
+            print("queue: nothing due")
+            return 0
+        ids = [j["ref_id"] for j in claimed]
+        report = analyze_run(limit=len(ids), only_pending=False, viewports=args.viewports,
+                             reduced_motion=not args.no_reduced_motion, settle_ms=args.settle_ms,
+                             per_site_timeout=args.per_site_timeout, ref_ids=ids)
+        store = ReferenceStore()
+        by_id = {r["id"]: r for r in store.all()}
+        ok = failed = 0
+        for job in claimed:
+            rec = by_id.get(job["ref_id"], {})
+            if rec.get("status") == "analyzed":
+                q.finish(job["job_id"], True); ok += 1
+            else:
+                q.finish(job["job_id"], False, "not analyzed"); failed += 1
+        _print_json({"claimed": len(claimed), "ok": ok, "failed": failed,
+                     "report": report, "queue": q.stats()})
+        return 0 if failed == 0 else 1
+    return 1
 
 
 def cmd_skill(args) -> int:
@@ -374,7 +422,27 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-reduced-motion", action="store_true")
     p.add_argument("--settle-ms", type=int, default=2500)
     p.add_argument("--per-site-timeout", type=int, default=0)
+    p.add_argument("--ids", nargs="*", default=None, help="only these reference ids")
     p.set_defaults(func=cmd_analyze)
+
+    p = sub.add_parser("queue", help="resumable reference analysis queue")
+    qsub = p.add_subparsers(dest="queue_cmd", required=True)
+    q1 = qsub.add_parser("status"); q1.set_defaults(func=cmd_queue)
+    q2 = qsub.add_parser("enqueue")
+    q2.add_argument("--ids", nargs="*", default=None)
+    q2.add_argument("--limit", type=int, default=50)
+    q2.add_argument("--priority", type=int, default=0)
+    q2.add_argument("--types", nargs="*", default=None)
+    q2.set_defaults(func=cmd_queue)
+    q3 = qsub.add_parser("run")
+    q3.add_argument("--jobs", type=int, default=3)
+    q3.add_argument("--viewports", nargs="*", default=None)
+    q3.add_argument("--no-reduced-motion", action="store_true")
+    q3.add_argument("--settle-ms", type=int, default=1200)
+    q3.add_argument("--per-site-timeout", type=int, default=45)
+    q3.set_defaults(func=cmd_queue)
+    q4 = qsub.add_parser("retry"); q4.add_argument("job_id"); q4.set_defaults(func=cmd_queue)
+    q5 = qsub.add_parser("skip"); q5.add_argument("job_id"); q5.set_defaults(func=cmd_queue)
 
     p = sub.add_parser("skill", help="build the distributable skill folder + zip")
     p.add_argument("--dist", default=None)

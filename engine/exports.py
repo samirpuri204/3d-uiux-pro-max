@@ -76,7 +76,11 @@ def export_all(out_dir: str | Path | None = None) -> dict:
     p.write_text(json.dumps(flat, indent=2, ensure_ascii=False), encoding="utf-8")
     paths_written["references.json"] = str(p)
 
-    ranked = sorted(flat, key=lambda r: (r["quality_score"] or 0), reverse=True)[:100]
+    # Top-100 contains only records that were inspected and scored. Ranking
+    # discovered-but-unscored URLs would be a popularity contest, not a ranking.
+    scored = [r for r in flat if (r["quality_score"] or 0) > 0
+              and r["status"] not in ("rejected", "permanently-unavailable")]
+    ranked = sorted(scored, key=lambda r: (-(r["quality_score"] or 0), r["id"] or ""))[:100]
     p = out / "top-100.csv"
     _write_csv(p, ranked, CSV_COLUMNS)
     paths_written["top-100.csv"] = str(p)
