@@ -133,6 +133,17 @@ def asset_gate(supplied: list[dict] | None) -> dict:
     }
 
 
+def _flatten(value) -> str:
+    """Flatten list/dict pattern fields into one searchable string."""
+    if not value:
+        return ""
+    if isinstance(value, dict):
+        return " ".join(_flatten(v) for v in value.values())
+    if isinstance(value, (list, tuple, set)):
+        return " ".join(_flatten(v) for v in value)
+    return str(value)
+
+
 # ---------------------------- search ---------------------------------------
 
 class Search3D:
@@ -146,44 +157,85 @@ class Search3D:
 
     def search_websites(self, query: str, top_k: int = 10,
                         min_tier: str | None = None,
-                        require_realtime: bool = False) -> list[dict]:
+                        require_realtime: bool = False,
+                        types: list[str] | None = None,
+                        categories: list[str] | None = None,
+                        explain: bool = False) -> list[dict]:
+        """Search references. Filters are applied *before* ranking and are
+        never silently dropped: an empty filter result returns []."""
         from .knowledge import get_index
+        from .schema import QUALITY_TIERS, REFERENCE_TYPES
+
         rows = [r for r in self.store.all() if r.get("status") != "rejected"]
-        if require_realtime:
-            rows = [r for r in rows if r["3d_classification"].startswith("real-time")]
+        if types:
+            bad = [t for t in types if t not in REFERENCE_TYPES]
+            if bad:
+                raise ValueError(f"unknown reference_type(s): {bad}; valid: {sorted(REFERENCE_TYPES)}")
+            rows = [r for r in rows if r.get("reference_type", "website") in types]
+        if categories:
+            wanted = {c.strip().lower() for c in categories if c.strip()}
+            rows = [r for r in rows
+                    if wanted <= {str(c).lower() for c in (r.get("categories") or [])}]
         tier_order = {"S": 4, "A": 3, "B": 2, "C": 1, None: 0}
         if min_tier:
+            if min_tier not in QUALITY_TIERS:
+                raise ValueError(f"unknown tier: {min_tier!r}")
             rows = [r for r in rows
                     if tier_order.get(r.get("quality_tier")) >= tier_order.get(min_tier)]
+        if require_realtime:
+            rows = [r for r in rows if (r["3d_classification"] or "").startswith("real-time")]
         if not rows:
             return []
 
-        def web_text(r):
-            return " ".join(filter(None, [
-                r.get("title") or "", r.get("host") or "",
-                r.get("description") or "",
+        def web_text(r: dict) -> str:
+            """Index every extracted field, not just title + description."""
+            dna = r.get("design_dna") or {}
+            parts = [
+                r.get("title") or "", r.get("host") or "", r.get("description") or "",
                 " ".join(r.get("categories") or []),
                 " ".join(r.get("technical_stack") or []),
                 " ".join(r.get("visual_styles") or []),
-            ]))
+                _flatten(r.get("camera_patterns")),
+                _flatten(r.get("lighting_patterns")),
+                _flatten(r.get("materials")),
+                _flatten(r.get("motion_patterns")),
+                _flatten(r.get("interaction_patterns")),
+                r.get("industry") or "", r.get("3d_classification") or "",
+            ]
+            for section in ("identity", "visual_identity", "scene_architecture",
+                            "camera_system", "lighting", "materials", "motion_design",
+                            "interaction_design", "implementation_intelligence",
+                            "design_reasoning"):
+                node = dna.get(section) or {}
+                if isinstance(node, dict):
+                    parts.extend(str(v) for v in node.values() if isinstance(v, (str, int, float)))
+            parts.extend(str(v) for v in (r.get("responsive_observations") or {}).values()
+                         if isinstance(v, (str, int, float)))
+            parts.extend(str(v) for v in (r.get("performance_observations") or {}).values()
+                         if isinstance(v, (str, int, float)))
+            return " ".join(p for p in parts if p)
+
         docs = [web_text(r) for r in rows]
+        q_tokens = [t for t in re.findall(r"[a-z0-9]+", (query or "").lower()) if len(t) > 1]
         scores = get_index(docs).score(query)
+
         blended = []
-        for r, kw in zip(rows, scores):
-            quality = r.get("quality_score", 0) / 100.0
+        for r, kw, doc in zip(rows, scores, docs):
+            if kw <= 0:
+                continue  # relevance is a precondition, not a tiebreaker
+            quality = (r.get("quality_score") or 0) / 100.0
             conf = {"confirmed": 1.0, "probable": 0.7, "unknown": 0.4}.get(
                 r.get("technical_confidence"), 0.4)
-            # originality bonus: not an over-represented generic category
-            blend = kw * 1.0 + quality * 1.5 + conf * 0.5
-            blended.append((r, kw, round(blend, 3)))
-        blended.sort(key=lambda t: t[2], reverse=True)
+            # relevance dominates: quality and confidence only order relevant hits
+            blend = kw * 1.0 + quality * 0.6 + conf * 0.25
+            blended.append((r, kw, round(blend, 3), doc))
+        blended.sort(key=lambda t: (-t[2], t[0].get("id", "")))
         out = []
-        for r, kw, blend in blended[:top_k]:
-            if kw <= 0 and blend < 1.2:  # nothing relevant
-                continue
-            out.append({
+        for r, kw, blend, doc in blended[:top_k]:
+            item = {
                 "id": r["id"], "title": r.get("title"),
                 "url": r["canonical_url"], "host": r.get("host"),
+                "reference_type": r.get("reference_type", "website"),
                 "categories": r.get("categories"),
                 "3d_classification": r["3d_classification"],
                 "technical_stack": r.get("technical_stack"),
@@ -194,7 +246,20 @@ class Search3D:
                 "source": r.get("source_gallery"),
                 "_keyword_score": round(kw, 3),
                 "_blended_score": blend,
-            })
+            }
+            if explain:
+                low = doc.lower()
+                matched = [t for t in dict.fromkeys(q_tokens) if t in low]
+                item["_why"] = {
+                    "matched_terms": matched,
+                    "missing_terms": [t for t in dict.fromkeys(q_tokens) if t not in low],
+                    "keyword": round(kw, 3),
+                    "quality_boost": round((r.get("quality_score") or 0) / 100.0 * 0.6, 3),
+                    "confidence_boost": round(
+                        {"confirmed": 1.0, "probable": 0.7, "unknown": 0.4}.get(
+                            r.get("technical_confidence"), 0.4) * 0.25, 3),
+                }
+            out.append(item)
         return out
 
     def abstain(self, results):

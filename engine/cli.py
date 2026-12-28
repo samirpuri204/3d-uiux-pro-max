@@ -74,6 +74,18 @@ def cmd_docs(args) -> int:
 
 def cmd_search(args) -> int:
     from .knowledge import KnowledgeBase
+    if args.domain in ("website", "websites", "reference", "references"):
+        from .reasoning import Search3D
+        rows = Search3D().search_websites(args.query, top_k=args.top, explain=True)
+        if args.json:
+            _print_json(rows)
+            return 0 if rows else 1
+        if not rows:
+            print("No reference matched.")
+            return 1
+        for r in rows:
+            print(f"{r['host']}  [{(r.get('_why') or {}).get('matched_terms')}]  {r['url']}")
+        return 0
     kb = KnowledgeBase()
     if args.domain:
         rows = kb.search_patterns(args.query, args.domain, top_k=args.top)
@@ -95,22 +107,53 @@ def cmd_search(args) -> int:
 
 def cmd_refs(args) -> int:
     from .reasoning import Search3D
-    rows = Search3D().search_websites(args.query, top_k=args.top,
-                                      min_tier=args.tier,
-                                      require_realtime=args.realtime)
-    if args.type:
-        rows = [r for r in rows if r.get("reference_type", "website") == args.type] or rows
+    from .schema import CATEGORIES, REFERENCE_TYPES
+
+    if args.type and args.type not in REFERENCE_TYPES:
+        print(f"error: unknown --type {args.type!r}. valid: {', '.join(sorted(REFERENCE_TYPES))}")
+        return 2
+    if args.category:
+        bad = [c for c in args.category if c not in CATEGORIES]
+        if bad:
+            print(f"error: unknown --category {bad}. valid: {', '.join(sorted(CATEGORIES))}")
+            return 2
+
+    try:
+        rows = Search3D().search_websites(
+            args.query, top_k=args.top, min_tier=args.tier,
+            require_realtime=args.realtime,
+            types=[args.type] if args.type else None,
+            categories=args.category or None,
+            explain=args.explain)
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 2
+
     if args.json:
         _print_json(rows)
-        return 0
+        return 0 if rows else 1
     if not rows:
-        print("No reference matched.")
+        filters = []
+        if args.type:
+            filters.append(f"type={args.type}")
+        if args.category:
+            filters.append("category=" + ",".join(args.category))
+        if args.tier:
+            filters.append(f"tier>={args.tier}")
+        suffix = f" (filters: {', '.join(filters)})" if filters else ""
+        print(f"No reference matched{suffix}. Filters are never dropped — "
+              f"try removing one or broadening the query.")
         return 1
     for r in rows:
-        print(f"{r['quality_score']:>3} {r.get('quality_tier') or '-':1} {r['host']:<32} "
+        print(f"{r['quality_score']:>3} {r.get('quality_tier') or '-':1} "
+              f"{r.get('reference_type', 'website'):<15} {r['host']:<32} "
               f"{r['3d_classification']:<18} {r['url']}")
         if r.get("description"):
             print(f"    {r['description'][:160]}")
+        if args.explain and r.get("_why"):
+            w = r["_why"]
+            print(f"    why: matched {w['matched_terms'] or '[' + ' '.join(w['missing_terms']) + ']'}, "
+                  f"kw={w['keyword']}, quality+{w['quality_boost']}, conf+{w['confidence_boost']}")
     return 0
 
 
@@ -194,10 +237,10 @@ def cmd_dashboard(args) -> int:
 
 def cmd_stats(args) -> int:
     from .store import ReferenceStore
-    from .exports import summary
+    from .stats import compute
     from .knowledge import KnowledgeBase
     from . import assets as A
-    s = summary(ReferenceStore())
+    s = compute(ReferenceStore().all())
     s["patterns"] = sum(KnowledgeBase().domain_counts().values())
     s["resources"] = A.stats()
     _print_json(s)
@@ -273,6 +316,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--type", default=None,
                    choices=["website", "experiment", "community-demo", "studio"])
     p.add_argument("--realtime", action="store_true")
+    p.add_argument("--category", nargs="*", default=None,
+                   help="require these categories (all must match)")
+    p.add_argument("--explain", action="store_true",
+                   help="print why each result was retrieved")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_refs)
 

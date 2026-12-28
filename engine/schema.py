@@ -25,7 +25,46 @@ THREED_CLASSIFICATIONS = {
 
 TECH_CONFIDENCE = {"confirmed", "probable", "unknown"}
 
-STATUS_VALUES = {"pending", "verified", "analyzed", "curated", "rejected", "dead"}
+# Lifecycle statuses. `verified` and `dead` are kept for backward compatibility
+# with records written before the queue existed.
+STATUS_VALUES = {
+    "discovered", "pending", "queued", "inspecting",
+    "analyzed", "scored", "curated", "needs-review",
+    "rejected", "failed", "temporarily-unavailable", "permanently-unavailable",
+    "verified", "dead",
+}
+
+# Allowed forward transitions. A transition not listed here is a bug in the
+# caller; `transition()` refuses it instead of silently corrupting a record.
+STATUS_TRANSITIONS = {
+    "discovered": {"pending", "queued", "rejected", "permanently-unavailable"},
+    "pending": {"queued", "inspecting", "rejected", "permanently-unavailable", "needs-review"},
+    "queued": {"inspecting", "pending", "rejected", "permanently-unavailable"},
+    "inspecting": {"analyzed", "failed", "pending", "temporarily-unavailable"},
+    "analyzed": {"scored", "needs-review", "curated", "rejected"},
+    "scored": {"curated", "needs-review"},
+    "needs-review": {"analyzed", "scored", "curated", "rejected"},
+    "curated": {"needs-review"},
+    "failed": {"queued", "pending", "temporarily-unavailable", "permanently-unavailable"},
+    "temporarily-unavailable": {"queued", "pending", "failed", "permanently-unavailable"},
+    "verified": {"analyzed", "pending", "rejected"},
+    "dead": {"rejected"},
+}
+
+
+def can_transition(current: str, target: str) -> bool:
+    if current == target:
+        return True
+    return target in STATUS_TRANSITIONS.get(current, set())
+
+
+def transition(rec: dict, target: str) -> dict:
+    """Move a record to a new status, refusing impossible transitions."""
+    current = rec.get("status", "pending")
+    if not can_transition(current, target):
+        raise ValueError(f"illegal status transition: {current} -> {target} ({rec.get('id')})")
+    rec["status"] = target
+    return rec
 
 QUALITY_TIERS = {"S", "A", "B", "C", None}
 

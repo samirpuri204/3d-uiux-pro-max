@@ -87,9 +87,10 @@ def test_export_all(tmp_path):
     header = (tmp_path / "references.csv").read_text().splitlines()[0]
     assert header.startswith("id,title,url,host,reference_type")
     s = json.loads((tmp_path / "summary.json").read_text())
-    active = [r for r in ReferenceStore().all() if r.get("status") != "rejected"]
-    assert s["total"] == len(active)
-    assert s["total"] >= 1000
+    recs = ReferenceStore().all()
+    assert s["total"] == len(recs)
+    assert s["active"] == sum(1 for r in recs if r.get("status") not in {"rejected", "permanently-unavailable"})
+    assert s["active"] >= 1000
 
 
 def test_dashboard_build(tmp_path):
