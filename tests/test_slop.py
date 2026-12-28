@@ -74,3 +74,27 @@ def test_asset_presence(tmp_path):
     (tmp_path / "node_modules" / "junk.glb").write_bytes(b"x")
     res = asset_presence(tmp_path)
     assert res["count"] == 1 and res["assets"] == ["product.glb"]
+
+
+def test_procedural_shader_context_downgrades_geometry_finding(tmp_path):
+    (tmp_path / "art.js").write_text(
+        "const m = new THREE.ShaderMaterial({fragmentShader: glsl});\n"
+        "new THREE.IcosahedronGeometry(1);")
+    res = scan_path(tmp_path)
+    assert all(f["severity"] != "high" for f in res["findings"] if f["rule"] == "primitive-hero")
+
+
+def test_debug_material_still_high_in_procedural_file(tmp_path):
+    (tmp_path / "art.js").write_text(
+        "const m = new THREE.ShaderMaterial({fragmentShader: glsl});\n"
+        "new THREE.MeshNormalMaterial();")
+    res = scan_path(tmp_path)
+    assert res["passed"] is False
+
+
+def test_combination_of_tells_is_escalated(tmp_path):
+    (tmp_path / "hero.js").write_text(
+        "new THREE.SphereGeometry(1)\nwireframe:true\nfrom-purple-500\n")
+    res = scan_path(tmp_path)
+    assert any(f["rule"] == "generic-composition" and f["severity"] == "high"
+               for f in res["findings"])

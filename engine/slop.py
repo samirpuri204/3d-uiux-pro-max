@@ -153,7 +153,28 @@ def scan_path(path: str | Path, include: set[str] | None = None) -> dict:
         rel = str(f.relative_to(root)) if root.is_dir() else f.name
         findings.extend(scan_text(text, rel))
 
-    weights = {"high": 18, "medium": 9, "low": 4}
+    # Context awareness: a scene that explicitly declares procedural/shader
+    # authorship is allowed to use simple geometry. The finding is kept but
+    # downgraded to informational so it is not scored as slop.
+    procedural = bool(re.search(r"(ShaderMaterial|RawShaderMaterial|glsl|#version|fbm|simplex|noise\()",
+                               text, re.I))
+    if procedural:
+        for f in findings:
+            if f.rule in ("primitive-hero", "placeholder-sphere", "wireframe-look") and f.severity == "high":
+                f.severity = "info"
+                f.fix = ("procedural/shader source detected — confirm the geometry is intentional "
+                         "authoring, not a placeholder; if so, record it in SCENE_PLAN.md")
+
+    # Combination rule: several different medium tells in the same file read as
+    # the generic generated hero even when each one alone would pass.
+    med_rules = {f.rule for f in findings if f.severity == "medium"}
+    if len(med_rules) >= 3:
+        findings.append(Finding(rule="generic-composition", severity="high",
+                                file="<project>", line=0,
+                                snippet="", message=f"{len(med_rules)} different placeholder tells in the scanned code: {sorted(med_rules)}",
+                                fix="Rebuild the hero around the real asset; remove the decorative layer."))
+
+    weights = {"high": 18, "medium": 9, "low": 4, "info": 0}
     penalty = sum(weights[f.severity] for f in findings)
     # Cap: many low-severity hits should not zero the score on their own.
     score = max(0, 100 - min(penalty, 100))

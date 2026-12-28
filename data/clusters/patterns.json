@@ -1,0 +1,544 @@
+{
+ "generated_at": "2026-12-28T16:24:09.357680+00:00",
+ "min_support": 3,
+ "clusters": [
+  {
+   "id": "scene:real-time-3d-canvas",
+   "name": "real time 3d canvas",
+   "domain": "scene",
+   "observation": "real-time-3d-canvas",
+   "support": 29,
+   "evidence": [
+    {
+     "ref_id": "cc9974dc3218b874",
+     "host": "www.hellomonday.com",
+     "url": "https://www.hellomonday.com/",
+     "quality_score": 78.5
+    },
+    {
+     "ref_id": "011d9e67c617aee2",
+     "host": "scottdarby.com",
+     "url": "https://scottdarby.com/",
+     "quality_score": 76.5
+    },
+    {
+     "ref_id": "a8c21d798f60c7cb",
+     "host": "lusion.co",
+     "url": "https://lusion.co/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "740bc2c60a5ac23a",
+     "host": "unseen.co",
+     "url": "https://unseen.co/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "ccc3804b113ba185",
+     "host": "immersive-g.com",
+     "url": "https://immersive-g.com/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "13d59d18fa7696c0",
+     "host": "bruno-simon.com",
+     "url": "https://bruno-simon.com/",
+     "quality_score": 75.5
+    },
+    {
+     "ref_id": "7975f10cbba108c3",
+     "host": "locomotive.ca",
+     "url": "https://locomotive.ca/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "1b023c7e6168ef73",
+     "host": "antinomy.studio",
+     "url": "https://antinomy.studio/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "8b93b2a9f81d1549",
+     "host": "robinpayot.com",
+     "url": "https://robinpayot.com/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "d31ea8d04590dd19",
+     "host": "14islands.com",
+     "url": "https://14islands.com/",
+     "quality_score": 74.5
+    },
+    {
+     "ref_id": "0090c9966897bf1d",
+     "host": "www.hape.io",
+     "url": "https://www.hape.io/",
+     "quality_score": 74.0
+    },
+    {
+     "ref_id": "258878657d108f74",
+     "host": "vgpu.sh",
+     "url": "https://vgpu.sh/",
+     "quality_score": 73.5
+    }
+   ],
+   "mean_quality": 72.9,
+   "confidence": 1.0,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357508+00:00"
+  },
+  {
+   "id": "stack:webgl",
+   "name": "webgl",
+   "domain": "stack",
+   "observation": "webgl",
+   "support": 29,
+   "evidence": [
+    {
+     "ref_id": "cc9974dc3218b874",
+     "host": "www.hellomonday.com",
+     "url": "https://www.hellomonday.com/",
+     "quality_score": 78.5
+    },
+    {
+     "ref_id": "011d9e67c617aee2",
+     "host": "scottdarby.com",
+     "url": "https://scottdarby.com/",
+     "quality_score": 76.5
+    },
+    {
+     "ref_id": "a8c21d798f60c7cb",
+     "host": "lusion.co",
+     "url": "https://lusion.co/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "740bc2c60a5ac23a",
+     "host": "unseen.co",
+     "url": "https://unseen.co/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "ccc3804b113ba185",
+     "host": "immersive-g.com",
+     "url": "https://immersive-g.com/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "13d59d18fa7696c0",
+     "host": "bruno-simon.com",
+     "url": "https://bruno-simon.com/",
+     "quality_score": 75.5
+    },
+    {
+     "ref_id": "7975f10cbba108c3",
+     "host": "locomotive.ca",
+     "url": "https://locomotive.ca/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "1b023c7e6168ef73",
+     "host": "antinomy.studio",
+     "url": "https://antinomy.studio/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "8b93b2a9f81d1549",
+     "host": "robinpayot.com",
+     "url": "https://robinpayot.com/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "d31ea8d04590dd19",
+     "host": "14islands.com",
+     "url": "https://14islands.com/",
+     "quality_score": 74.5
+    },
+    {
+     "ref_id": "0090c9966897bf1d",
+     "host": "www.hape.io",
+     "url": "https://www.hape.io/",
+     "quality_score": 74.0
+    },
+    {
+     "ref_id": "258878657d108f74",
+     "host": "vgpu.sh",
+     "url": "https://vgpu.sh/",
+     "quality_score": 73.5
+    }
+   ],
+   "mean_quality": 72.9,
+   "confidence": 1.0,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357523+00:00"
+  },
+  {
+   "id": "category:experimental",
+   "name": "experimental",
+   "domain": "category",
+   "observation": "experimental",
+   "support": 18,
+   "evidence": [
+    {
+     "ref_id": "cc9974dc3218b874",
+     "host": "www.hellomonday.com",
+     "url": "https://www.hellomonday.com/",
+     "quality_score": 78.5
+    },
+    {
+     "ref_id": "a8c21d798f60c7cb",
+     "host": "lusion.co",
+     "url": "https://lusion.co/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "740bc2c60a5ac23a",
+     "host": "unseen.co",
+     "url": "https://unseen.co/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "ccc3804b113ba185",
+     "host": "immersive-g.com",
+     "url": "https://immersive-g.com/",
+     "quality_score": 76.0
+    },
+    {
+     "ref_id": "13d59d18fa7696c0",
+     "host": "bruno-simon.com",
+     "url": "https://bruno-simon.com/",
+     "quality_score": 75.5
+    },
+    {
+     "ref_id": "7975f10cbba108c3",
+     "host": "locomotive.ca",
+     "url": "https://locomotive.ca/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "1b023c7e6168ef73",
+     "host": "antinomy.studio",
+     "url": "https://antinomy.studio/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "8b93b2a9f81d1549",
+     "host": "robinpayot.com",
+     "url": "https://robinpayot.com/",
+     "quality_score": 75.0
+    },
+    {
+     "ref_id": "d31ea8d04590dd19",
+     "host": "14islands.com",
+     "url": "https://14islands.com/",
+     "quality_score": 74.5
+    },
+    {
+     "ref_id": "1e592701c1a59c51",
+     "host": "resn.co.nz",
+     "url": "https://resn.co.nz/",
+     "quality_score": 73.5
+    },
+    {
+     "ref_id": "b9521479142acd90",
+     "host": "studiofreight.com",
+     "url": "https://studiofreight.com/",
+     "quality_score": 68.0
+    },
+    {
+     "ref_id": "3e18ba100264eda6",
+     "host": "dogstudio.co",
+     "url": "https://dogstudio.co/",
+     "quality_score": 66.5
+    }
+   ],
+   "mean_quality": 70.6,
+   "confidence": 0.75,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357537+00:00"
+  },
+  {
+   "id": "category:interactive-webgl",
+   "name": "interactive webgl",
+   "domain": "category",
+   "observation": "interactive-webgl",
+   "support": 18,
+   "evidence": [
+    {
+     "ref_id": "011d9e67c617aee2",
+     "host": "scottdarby.com",
+     "url": "https://scottdarby.com/",
+     "quality_score": 76.5
+    },
+    {
+     "ref_id": "0090c9966897bf1d",
+     "host": "www.hape.io",
+     "url": "https://www.hape.io/",
+     "quality_score": 74.0
+    },
+    {
+     "ref_id": "258878657d108f74",
+     "host": "vgpu.sh",
+     "url": "https://vgpu.sh/",
+     "quality_score": 73.5
+    },
+    {
+     "ref_id": "00c50766cdb6d764",
+     "host": "kodeimmersive.com",
+     "url": "https://kodeimmersive.com/",
+     "quality_score": 73.5
+    },
+    {
+     "ref_id": "55218a044a237fbe",
+     "host": "flxrnc.github.io",
+     "url": "https://flxrnc.github.io/the-floor-is-lava",
+     "quality_score": 72.0
+    },
+    {
+     "ref_id": "25e1cec6b8f3d2be",
+     "host": "fly.pieter.com",
+     "url": "https://fly.pieter.com/",
+     "quality_score": 72.0
+    },
+    {
+     "ref_id": "2f0fbea6e163c28f",
+     "host": "sandwake.apps.grok.bot",
+     "url": "https://sandwake.apps.grok.bot/",
+     "quality_score": 72.0
+    },
+    {
+     "ref_id": "855a98dfc30f40b3",
+     "host": "one-drawing.pages.dev",
+     "url": "https://one-drawing.pages.dev/",
+     "quality_score": 72.0
+    },
+    {
+     "ref_id": "720df7332ed33ff6",
+     "host": "tordam.pages.dev",
+     "url": "https://tordam.pages.dev/bu7cxgtbff4g",
+     "quality_score": 72.0
+    },
+    {
+     "ref_id": "39f013f26147d771",
+     "host": "thinair.hridya.tech",
+     "url": "https://thinair.hridya.tech/",
+     "quality_score": 72.0
+    },
+    {
+     "ref_id": "a4d917c828bedb4c",
+     "host": "furka.alexmichael.net",
+     "url": "https://furka.alexmichael.net/",
+     "quality_score": 71.5
+    },
+    {
+     "ref_id": "0b35d95e663d6b0d",
+     "host": "xmasxp.com",
+     "url": "https://xmasxp.com/2026/24",
+     "quality_score": 71.5
+    }
+   ],
+   "mean_quality": 71.6,
+   "confidence": 1.0,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357515+00:00"
+  },
+  {
+   "id": "category:other-3d",
+   "name": "other 3d",
+   "domain": "category",
+   "observation": "other-3d",
+   "support": 5,
+   "evidence": [
+    {
+     "ref_id": "5eb04adc466028de",
+     "host": "lab.edizegemercan.com",
+     "url": "https://lab.edizegemercan.com/posts/nobody",
+     "quality_score": 64.5
+    },
+    {
+     "ref_id": "bedf77d365914e94",
+     "host": "agentbattle.dev",
+     "url": "https://agentbattle.dev/exhibition/the-tsunami",
+     "quality_score": 62.5
+    },
+    {
+     "ref_id": "6a807a0f3574b53c",
+     "host": "sin1.studio",
+     "url": "https://sin1.studio/electronic-parts-3d",
+     "quality_score": 61.5
+    },
+    {
+     "ref_id": "40b5b9e04f241330",
+     "host": "app.usecrayon.ai",
+     "url": "https://app.usecrayon.ai/play/roost",
+     "quality_score": 61.5
+    },
+    {
+     "ref_id": "46deb916114e24c6",
+     "host": "engine-k6z5abmlp-playcanvas.vercel.app",
+     "url": "https://engine-k6z5abmlp-playcanvas.vercel.app/",
+     "quality_score": 59.0
+    }
+   ],
+   "mean_quality": 61.8,
+   "confidence": 0.26,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357494+00:00"
+  },
+  {
+   "id": "category:immersive-portfolio",
+   "name": "immersive portfolio",
+   "domain": "category",
+   "observation": "immersive-portfolio",
+   "support": 3,
+   "evidence": [
+    {
+     "ref_id": "011d9e67c617aee2",
+     "host": "scottdarby.com",
+     "url": "https://scottdarby.com/",
+     "quality_score": 76.5
+    },
+    {
+     "ref_id": "0090c9966897bf1d",
+     "host": "www.hape.io",
+     "url": "https://www.hape.io/",
+     "quality_score": 74.0
+    },
+    {
+     "ref_id": "00c50766cdb6d764",
+     "host": "kodeimmersive.com",
+     "url": "https://kodeimmersive.com/",
+     "quality_score": 73.5
+    }
+   ],
+   "mean_quality": 74.7,
+   "confidence": 0.3,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357544+00:00"
+  },
+  {
+   "id": "category:scroll-3d-storytelling",
+   "name": "scroll 3d storytelling",
+   "domain": "category",
+   "observation": "scroll-3d-storytelling",
+   "support": 3,
+   "evidence": [
+    {
+     "ref_id": "0090c9966897bf1d",
+     "host": "www.hape.io",
+     "url": "https://www.hape.io/",
+     "quality_score": 74.0
+    },
+    {
+     "ref_id": "258878657d108f74",
+     "host": "vgpu.sh",
+     "url": "https://vgpu.sh/",
+     "quality_score": 73.5
+    },
+    {
+     "ref_id": "00c50766cdb6d764",
+     "host": "kodeimmersive.com",
+     "url": "https://kodeimmersive.com/",
+     "quality_score": 73.5
+    }
+   ],
+   "mean_quality": 73.7,
+   "confidence": 0.3,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357527+00:00"
+  },
+  {
+   "id": "category:shader-generative",
+   "name": "shader generative",
+   "domain": "category",
+   "observation": "shader-generative",
+   "support": 3,
+   "evidence": [
+    {
+     "ref_id": "0090c9966897bf1d",
+     "host": "www.hape.io",
+     "url": "https://www.hape.io/",
+     "quality_score": 74.0
+    },
+    {
+     "ref_id": "258878657d108f74",
+     "host": "vgpu.sh",
+     "url": "https://vgpu.sh/",
+     "quality_score": 73.5
+    },
+    {
+     "ref_id": "00c50766cdb6d764",
+     "host": "kodeimmersive.com",
+     "url": "https://kodeimmersive.com/",
+     "quality_score": 73.5
+    }
+   ],
+   "mean_quality": 73.7,
+   "confidence": 0.3,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357530+00:00"
+  },
+  {
+   "id": "scene:video-3d",
+   "name": "video 3d",
+   "domain": "scene",
+   "observation": "video-3d",
+   "support": 3,
+   "evidence": [
+    {
+     "ref_id": "5eb04adc466028de",
+     "host": "lab.edizegemercan.com",
+     "url": "https://lab.edizegemercan.com/posts/nobody",
+     "quality_score": 64.5
+    },
+    {
+     "ref_id": "76d5e2553f49bb99",
+     "host": "blog.olivierlarose.com",
+     "url": "https://blog.olivierlarose.com/",
+     "quality_score": 64.0
+    },
+    {
+     "ref_id": "bedf77d365914e94",
+     "host": "agentbattle.dev",
+     "url": "https://agentbattle.dev/exhibition/the-tsunami",
+     "quality_score": 62.5
+    }
+   ],
+   "mean_quality": 63.7,
+   "confidence": 0.21,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357158+00:00"
+  },
+  {
+   "id": "stack:lenis",
+   "name": "lenis",
+   "domain": "stack",
+   "observation": "lenis",
+   "support": 3,
+   "evidence": [
+    {
+     "ref_id": "cc9974dc3218b874",
+     "host": "www.hellomonday.com",
+     "url": "https://www.hellomonday.com/",
+     "quality_score": 78.5
+    },
+    {
+     "ref_id": "011d9e67c617aee2",
+     "host": "scottdarby.com",
+     "url": "https://scottdarby.com/",
+     "quality_score": 76.5
+    },
+    {
+     "ref_id": "b9521479142acd90",
+     "host": "studiofreight.com",
+     "url": "https://studiofreight.com/",
+     "quality_score": 68.0
+    }
+   ],
+   "mean_quality": 74.3,
+   "confidence": 0.24,
+   "provenance": "derived from extracted DNA fields; no interpretation",
+   "generated_at": "2026-12-28T16:24:09.357540+00:00"
+  }
+ ]
+}

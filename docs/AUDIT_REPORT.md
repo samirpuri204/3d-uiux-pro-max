@@ -117,9 +117,11 @@ None destructive. Additive only:
 ## G. Test results
 
 ```
-$ .venv/bin/python -m pytest
-147 passed in 3.40s
+$ .venv/bin/python -m pytest -q
+164 passed
 ```
+
+(Updated after the second pass: +6 explore, +5 cluster, +4 rankings, +2 slop.)
 
 Baseline was 87 passed. New tests: 28 (P0), 8 (gate), 15 (queue) — 51 added,
 0 skipped, 0 weakened assertions. Two existing assertions were updated to the
@@ -156,29 +158,55 @@ attempt died on the SIGALRM defect, 2 jobs stranded in `running`) → after the
 fix, `--stale-after 0` recovered both, and two runs of `--jobs 2` completed all
 four jobs (`{"done": 4}`).
 
-## J. Remaining limitations (not done in this pass)
+## I-b. Second pass (scroll/interaction, clustering, rankings, slop v2)
+
+- **`engine/explore.py` + `3dpm explore <url>`** — bounded exploration: initial
+  state, N scroll steps with screenshots and a frame-change flag, structure
+  detection (sticky/fixed counts, scroll-snap, canvas, Lenis/ScrollTrigger
+  markers), safe hover probes, canvas-only drag probe, egress guard on every
+  request, hard limits (`--max-seconds`, `--screenshots`, `--steps`). Reports
+  observations ("3 of 4 scroll steps changed the captured frame"), never
+  interpretations. Verified against a local fixture page in tests (sticky +
+  fixed + canvas + scroll-driven redraw): 2 states captured, drag probe fired,
+  screenshot cap honoured.
+- **`engine/cluster.py` + `3dpm cluster`** — clusters observed DNA values with
+  `min_support`, every cluster carries its evidence list, mean quality and a
+  support-scaled confidence. Pending records contribute nothing. On the current
+  42 analysed records: 10 clusters, led by `scene:real-time-3d-canvas` (29),
+  `stack:webgl` (29), `category:interactive-webgl` (18).
+- **`engine/rankings.py`** — boards recomputed from scored records only:
+  overall, by category, by style, by classification, by type; exported as
+  `exports/rankings.json`.
+- **Anti-slop v2 (partial)** — procedural/shader context downgrades geometry
+  findings to `info` (a shader scene may legitimately use an icosahedron); a
+  debug material stays high; three or more distinct medium tells in one scan now
+  escalate to a `generic-composition` high finding. Still no screenshot evidence
+  and no semantic composition assessment.
+- **Dashboard** — now shows queue totals/due count; still no interactive
+  retry/skip controls.
+
+## J. Remaining limitations
 
 These were in the brief's P1–P3 lists and are **not** implemented; nothing here
 should be read as complete:
 
-1. **Interaction/scroll exploration engine** (PART 3) — no scroll-state capture,
-   hover/drag probing, or camera-motion analysis. Current teardown still captures
-   a static viewport screenshot per breakpoint. This is the largest gap.
-2. **Pattern clustering** (PART 8) — no clustering of DNA observations into
-   patterns with provenance.
-3. **Visual feedback loop** (PART 10) — no generate → screenshot → evaluate →
+1. **Camera/object movement analysis** (PART 3D) — the explorer captures states
+   and structure, but does not classify orbit/pan/dolly or measure camera motion.
+   Teardown itself still takes one static screenshot per viewport; `analyze` does
+   not yet call the explorer, so reference records have no scroll field.
+2. **Visual feedback loop** (PART 10) — no generate → screenshot → evaluate →
    iterate pipeline.
-4. **Quality dimensions** (PART 9) — scoring dimensions unchanged; only the
-   Top-100 membership rule and ordering were fixed.
-5. **Anti-slop v2** (PART 11) — scanner unchanged (still regex rules, severity
-   high/medium/low, no combination scoring, no screenshot evidence).
+3. **Anti-slop semantic assessment** — combination + context rules exist, but no
+   screenshot evidence and no layout/structure analysis.
+4. **Quality dimensions** (PART 9) — the scoring dimensions themselves are
+   unchanged; only board membership, ordering and category boards were added.
 6. **Dashboard** (PART 13) — payload now uses canonical stats, but no queue
    monitoring UI, no new interactive controls.
 7. **MCP** (PART 14) — `3d_asset_gate` gained `context`/`brief`; the other seven
    tools were not re-verified in this pass beyond the existing unit tests.
 8. **Tests** — no live-network suite (`tests_live/` not created); all 144 tests
    are offline/mocked.
-9. **Top-100 export** — fixed in this pass: it now contains only scored records
+9. **Top-100 export** — fixed in an earlier pass: it now contains only scored records
    (currently 38), sorted by score then id. It is therefore a 38-row file, not
    100, until more records are analysed. Category and style rankings are not built.
 
@@ -200,9 +228,8 @@ cd /Users/samir/Downloads/3d-uiux-pro-max
 
 ## L. Recommended next steps
 
-1. Build the scroll/interaction explorer (PART 3) — highest value; the store's
-   `camera_patterns`/`motion_patterns` fields are empty for 1,141 pending records
-   because nothing extracts them yet.
-2. Then clustering on top of that DNA, which is a precondition for trustworthy
-   pattern intelligence.
-3. Only after 1–2: the visual feedback loop and Top-100 curation.
+1. Wire `explore` into `analyze` so each analysed record stores its scroll states
+   and structure; then re-cluster and let `camera_patterns` fill from evidence.
+2. Add camera/object motion classification on top of the captured states.
+3. Visual feedback loop against generated projects, using the explorer as its
+   measurement step.

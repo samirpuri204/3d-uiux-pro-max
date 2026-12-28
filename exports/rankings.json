@@ -1,0 +1,1415 @@
+{
+  "generated_at": "2026-12-28T16:24:53.522981+00:00",
+  "scored_pool": 42,
+  "NOTE": "only inspected and scored references appear; unscored records are excluded",
+  "overall": [
+    {
+      "id": "cc9974dc3218b874",
+      "host": "www.hellomonday.com",
+      "url": "https://www.hellomonday.com/",
+      "score": 78.5,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "011d9e67c617aee2",
+      "host": "scottdarby.com",
+      "url": "https://scottdarby.com/",
+      "score": 76.5,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl",
+        "threejs",
+        "immersive-portfolio",
+        "spatial-navigation"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "740bc2c60a5ac23a",
+      "host": "unseen.co",
+      "url": "https://unseen.co/",
+      "score": 76.0,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "a8c21d798f60c7cb",
+      "host": "lusion.co",
+      "url": "https://lusion.co/",
+      "score": 76.0,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "ccc3804b113ba185",
+      "host": "immersive-g.com",
+      "url": "https://immersive-g.com/",
+      "score": 76.0,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "13d59d18fa7696c0",
+      "host": "bruno-simon.com",
+      "url": "https://bruno-simon.com/",
+      "score": 75.5,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "1b023c7e6168ef73",
+      "host": "antinomy.studio",
+      "url": "https://antinomy.studio/",
+      "score": 75.0,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "7975f10cbba108c3",
+      "host": "locomotive.ca",
+      "url": "https://locomotive.ca/",
+      "score": 75.0,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "8b93b2a9f81d1549",
+      "host": "robinpayot.com",
+      "url": "https://robinpayot.com/",
+      "score": 75.0,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "d31ea8d04590dd19",
+      "host": "14islands.com",
+      "url": "https://14islands.com/",
+      "score": 74.5,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "0090c9966897bf1d",
+      "host": "www.hape.io",
+      "url": "https://www.hape.io/",
+      "score": 74.0,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl",
+        "immersive-portfolio",
+        "scroll-3d-storytelling",
+        "shader-generative"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "00c50766cdb6d764",
+      "host": "kodeimmersive.com",
+      "url": "https://kodeimmersive.com/",
+      "score": 73.5,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl",
+        "threejs",
+        "immersive-portfolio",
+        "scroll-3d-storytelling",
+        "shader-generative"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "1e592701c1a59c51",
+      "host": "resn.co.nz",
+      "url": "https://resn.co.nz/",
+      "score": 73.5,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "258878657d108f74",
+      "host": "vgpu.sh",
+      "url": "https://vgpu.sh/",
+      "score": 73.5,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl",
+        "scroll-3d-storytelling",
+        "webgpu",
+        "shader-generative"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "25e1cec6b8f3d2be",
+      "host": "fly.pieter.com",
+      "url": "https://fly.pieter.com/",
+      "score": 72.0,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "2f0fbea6e163c28f",
+      "host": "sandwake.apps.grok.bot",
+      "url": "https://sandwake.apps.grok.bot/",
+      "score": 72.0,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "39f013f26147d771",
+      "host": "thinair.hridya.tech",
+      "url": "https://thinair.hridya.tech/",
+      "score": 72.0,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "55218a044a237fbe",
+      "host": "flxrnc.github.io",
+      "url": "https://flxrnc.github.io/the-floor-is-lava",
+      "score": 72.0,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "720df7332ed33ff6",
+      "host": "tordam.pages.dev",
+      "url": "https://tordam.pages.dev/bu7cxgtbff4g",
+      "score": 72.0,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl"
+      ],
+      "reference_type": "website"
+    },
+    {
+      "id": "855a98dfc30f40b3",
+      "host": "one-drawing.pages.dev",
+      "url": "https://one-drawing.pages.dev/",
+      "score": 72.0,
+      "tier": "C",
+      "classification": "real-time-webgl",
+      "categories": [
+        "interactive-webgl"
+      ],
+      "reference_type": "website"
+    }
+  ],
+  "by_category": {
+    "experimental": [
+      {
+        "id": "cc9974dc3218b874",
+        "host": "www.hellomonday.com",
+        "url": "https://www.hellomonday.com/",
+        "score": 78.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "740bc2c60a5ac23a",
+        "host": "unseen.co",
+        "url": "https://unseen.co/",
+        "score": 76.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "a8c21d798f60c7cb",
+        "host": "lusion.co",
+        "url": "https://lusion.co/",
+        "score": 76.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "ccc3804b113ba185",
+        "host": "immersive-g.com",
+        "url": "https://immersive-g.com/",
+        "score": 76.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "13d59d18fa7696c0",
+        "host": "bruno-simon.com",
+        "url": "https://bruno-simon.com/",
+        "score": 75.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "1b023c7e6168ef73",
+        "host": "antinomy.studio",
+        "url": "https://antinomy.studio/",
+        "score": 75.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "7975f10cbba108c3",
+        "host": "locomotive.ca",
+        "url": "https://locomotive.ca/",
+        "score": 75.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "8b93b2a9f81d1549",
+        "host": "robinpayot.com",
+        "url": "https://robinpayot.com/",
+        "score": 75.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "d31ea8d04590dd19",
+        "host": "14islands.com",
+        "url": "https://14islands.com/",
+        "score": 74.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "1e592701c1a59c51",
+        "host": "resn.co.nz",
+        "url": "https://resn.co.nz/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "b9521479142acd90",
+        "host": "studiofreight.com",
+        "url": "https://studiofreight.com/",
+        "score": 68.0,
+        "tier": "C",
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "3e18ba100264eda6",
+        "host": "dogstudio.co",
+        "url": "https://dogstudio.co/",
+        "score": 66.5,
+        "tier": "C",
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "13bbf253e4c9dd8b",
+        "host": "activetheory.net",
+        "url": "https://activetheory.net/",
+        "score": 65.5,
+        "tier": "C",
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "76d5e2553f49bb99",
+        "host": "blog.olivierlarose.com",
+        "url": "https://blog.olivierlarose.com/",
+        "score": 64.0,
+        "tier": null,
+        "classification": "video-3d",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "366c274ad9dec952",
+        "host": "bonhomme.lol",
+        "url": "https://bonhomme.lol/",
+        "score": 63.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "cd9fb8a7eae54843",
+        "host": "garysimon.net",
+        "url": "https://garysimon.net/",
+        "score": 63.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "56a3c54090083097",
+        "host": "igloo.inc",
+        "url": "https://igloo.inc/",
+        "score": 63.0,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "12c71886e9f32208",
+        "host": "aristidebenoist.com",
+        "url": "https://aristidebenoist.com/",
+        "score": 61.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "interactive-webgl": [
+      {
+        "id": "011d9e67c617aee2",
+        "host": "scottdarby.com",
+        "url": "https://scottdarby.com/",
+        "score": 76.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "spatial-navigation"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "0090c9966897bf1d",
+        "host": "www.hape.io",
+        "url": "https://www.hape.io/",
+        "score": 74.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "00c50766cdb6d764",
+        "host": "kodeimmersive.com",
+        "url": "https://kodeimmersive.com/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "258878657d108f74",
+        "host": "vgpu.sh",
+        "url": "https://vgpu.sh/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "scroll-3d-storytelling",
+          "webgpu",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "25e1cec6b8f3d2be",
+        "host": "fly.pieter.com",
+        "url": "https://fly.pieter.com/",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "2f0fbea6e163c28f",
+        "host": "sandwake.apps.grok.bot",
+        "url": "https://sandwake.apps.grok.bot/",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "39f013f26147d771",
+        "host": "thinair.hridya.tech",
+        "url": "https://thinair.hridya.tech/",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "55218a044a237fbe",
+        "host": "flxrnc.github.io",
+        "url": "https://flxrnc.github.io/the-floor-is-lava",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "720df7332ed33ff6",
+        "host": "tordam.pages.dev",
+        "url": "https://tordam.pages.dev/bu7cxgtbff4g",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "855a98dfc30f40b3",
+        "host": "one-drawing.pages.dev",
+        "url": "https://one-drawing.pages.dev/",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "0b35d95e663d6b0d",
+        "host": "xmasxp.com",
+        "url": "https://xmasxp.com/2026/24",
+        "score": 71.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "a4d917c828bedb4c",
+        "host": "furka.alexmichael.net",
+        "url": "https://furka.alexmichael.net/",
+        "score": 71.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "2536d9034d3d3fbe",
+        "host": "wrongwaychicken.ohscene.com",
+        "url": "https://wrongwaychicken.ohscene.com/",
+        "score": 71.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "7ea3c31976a21a63",
+        "host": "engine-9wblxganu-playcanvas.vercel.app",
+        "url": "https://engine-9wblxganu-playcanvas.vercel.app/",
+        "score": 69.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "34784b325c004e4e",
+        "host": "claude.ai",
+        "url": "https://claude.ai/artifact/S5L7bYpaC4q1FSVKXFrnp5",
+        "score": 69.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "35dc00c0122fbb0c",
+        "host": "flyaroundsg.vercel.app",
+        "url": "https://flyaroundsg.vercel.app/",
+        "score": 69.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "c5a48f47f8e9c8e0",
+        "host": "www.vltansky.com",
+        "url": "https://www.vltansky.com/zp/index.html",
+        "score": 69.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "f2acb223a996cf7e",
+        "host": "claude.ai",
+        "url": "https://claude.ai/artifact/Fk1is2B2KP1mfdzEdYDTMX",
+        "score": 69.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "other-3d": [
+      {
+        "id": "5eb04adc466028de",
+        "host": "lab.edizegemercan.com",
+        "url": "https://lab.edizegemercan.com/posts/nobody",
+        "score": 64.5,
+        "tier": null,
+        "classification": "video-3d",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "bedf77d365914e94",
+        "host": "agentbattle.dev",
+        "url": "https://agentbattle.dev/exhibition/the-tsunami",
+        "score": 62.5,
+        "tier": null,
+        "classification": "video-3d",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "40b5b9e04f241330",
+        "host": "app.usecrayon.ai",
+        "url": "https://app.usecrayon.ai/play/roost",
+        "score": 61.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "6a807a0f3574b53c",
+        "host": "sin1.studio",
+        "url": "https://sin1.studio/electronic-parts-3d",
+        "score": 61.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "46deb916114e24c6",
+        "host": "engine-k6z5abmlp-playcanvas.vercel.app",
+        "url": "https://engine-k6z5abmlp-playcanvas.vercel.app/",
+        "score": 59.0,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "immersive-portfolio": [
+      {
+        "id": "011d9e67c617aee2",
+        "host": "scottdarby.com",
+        "url": "https://scottdarby.com/",
+        "score": 76.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "spatial-navigation"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "0090c9966897bf1d",
+        "host": "www.hape.io",
+        "url": "https://www.hape.io/",
+        "score": 74.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "00c50766cdb6d764",
+        "host": "kodeimmersive.com",
+        "url": "https://kodeimmersive.com/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "scroll-3d-storytelling": [
+      {
+        "id": "0090c9966897bf1d",
+        "host": "www.hape.io",
+        "url": "https://www.hape.io/",
+        "score": 74.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "00c50766cdb6d764",
+        "host": "kodeimmersive.com",
+        "url": "https://kodeimmersive.com/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "258878657d108f74",
+        "host": "vgpu.sh",
+        "url": "https://vgpu.sh/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "scroll-3d-storytelling",
+          "webgpu",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "shader-generative": [
+      {
+        "id": "0090c9966897bf1d",
+        "host": "www.hape.io",
+        "url": "https://www.hape.io/",
+        "score": 74.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "00c50766cdb6d764",
+        "host": "kodeimmersive.com",
+        "url": "https://kodeimmersive.com/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "258878657d108f74",
+        "host": "vgpu.sh",
+        "url": "https://vgpu.sh/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "scroll-3d-storytelling",
+          "webgpu",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "spatial-navigation": [
+      {
+        "id": "011d9e67c617aee2",
+        "host": "scottdarby.com",
+        "url": "https://scottdarby.com/",
+        "score": 76.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "spatial-navigation"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "00d0216ed4510219",
+        "host": "haunted.thedigitalpanda.com",
+        "url": "https://haunted.thedigitalpanda.com/",
+        "score": 71.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "spatial-navigation"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "threejs": [
+      {
+        "id": "011d9e67c617aee2",
+        "host": "scottdarby.com",
+        "url": "https://scottdarby.com/",
+        "score": 76.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "spatial-navigation"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "00c50766cdb6d764",
+        "host": "kodeimmersive.com",
+        "url": "https://kodeimmersive.com/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "webgpu": [
+      {
+        "id": "258878657d108f74",
+        "host": "vgpu.sh",
+        "url": "https://vgpu.sh/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "scroll-3d-storytelling",
+          "webgpu",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      }
+    ]
+  },
+  "by_style": {},
+  "by_classification": {
+    "real-time-webgl": [
+      {
+        "id": "cc9974dc3218b874",
+        "host": "www.hellomonday.com",
+        "url": "https://www.hellomonday.com/",
+        "score": 78.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "011d9e67c617aee2",
+        "host": "scottdarby.com",
+        "url": "https://scottdarby.com/",
+        "score": 76.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "spatial-navigation"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "740bc2c60a5ac23a",
+        "host": "unseen.co",
+        "url": "https://unseen.co/",
+        "score": 76.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "a8c21d798f60c7cb",
+        "host": "lusion.co",
+        "url": "https://lusion.co/",
+        "score": 76.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "ccc3804b113ba185",
+        "host": "immersive-g.com",
+        "url": "https://immersive-g.com/",
+        "score": 76.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "13d59d18fa7696c0",
+        "host": "bruno-simon.com",
+        "url": "https://bruno-simon.com/",
+        "score": 75.5,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "1b023c7e6168ef73",
+        "host": "antinomy.studio",
+        "url": "https://antinomy.studio/",
+        "score": 75.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "7975f10cbba108c3",
+        "host": "locomotive.ca",
+        "url": "https://locomotive.ca/",
+        "score": 75.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "8b93b2a9f81d1549",
+        "host": "robinpayot.com",
+        "url": "https://robinpayot.com/",
+        "score": 75.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "d31ea8d04590dd19",
+        "host": "14islands.com",
+        "url": "https://14islands.com/",
+        "score": 74.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "0090c9966897bf1d",
+        "host": "www.hape.io",
+        "url": "https://www.hape.io/",
+        "score": 74.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "00c50766cdb6d764",
+        "host": "kodeimmersive.com",
+        "url": "https://kodeimmersive.com/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "threejs",
+          "immersive-portfolio",
+          "scroll-3d-storytelling",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "1e592701c1a59c51",
+        "host": "resn.co.nz",
+        "url": "https://resn.co.nz/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "258878657d108f74",
+        "host": "vgpu.sh",
+        "url": "https://vgpu.sh/",
+        "score": 73.5,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl",
+          "scroll-3d-storytelling",
+          "webgpu",
+          "shader-generative"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "25e1cec6b8f3d2be",
+        "host": "fly.pieter.com",
+        "url": "https://fly.pieter.com/",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "2f0fbea6e163c28f",
+        "host": "sandwake.apps.grok.bot",
+        "url": "https://sandwake.apps.grok.bot/",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "39f013f26147d771",
+        "host": "thinair.hridya.tech",
+        "url": "https://thinair.hridya.tech/",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "55218a044a237fbe",
+        "host": "flxrnc.github.io",
+        "url": "https://flxrnc.github.io/the-floor-is-lava",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "720df7332ed33ff6",
+        "host": "tordam.pages.dev",
+        "url": "https://tordam.pages.dev/bu7cxgtbff4g",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "855a98dfc30f40b3",
+        "host": "one-drawing.pages.dev",
+        "url": "https://one-drawing.pages.dev/",
+        "score": 72.0,
+        "tier": "C",
+        "classification": "real-time-webgl",
+        "categories": [
+          "interactive-webgl"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "unknown": [
+      {
+        "id": "b9521479142acd90",
+        "host": "studiofreight.com",
+        "url": "https://studiofreight.com/",
+        "score": 68.0,
+        "tier": "C",
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "3e18ba100264eda6",
+        "host": "dogstudio.co",
+        "url": "https://dogstudio.co/",
+        "score": 66.5,
+        "tier": "C",
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "13bbf253e4c9dd8b",
+        "host": "activetheory.net",
+        "url": "https://activetheory.net/",
+        "score": 65.5,
+        "tier": "C",
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "366c274ad9dec952",
+        "host": "bonhomme.lol",
+        "url": "https://bonhomme.lol/",
+        "score": 63.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "cd9fb8a7eae54843",
+        "host": "garysimon.net",
+        "url": "https://garysimon.net/",
+        "score": 63.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "56a3c54090083097",
+        "host": "igloo.inc",
+        "url": "https://igloo.inc/",
+        "score": 63.0,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "12c71886e9f32208",
+        "host": "aristidebenoist.com",
+        "url": "https://aristidebenoist.com/",
+        "score": 61.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "40b5b9e04f241330",
+        "host": "app.usecrayon.ai",
+        "url": "https://app.usecrayon.ai/play/roost",
+        "score": 61.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "6a807a0f3574b53c",
+        "host": "sin1.studio",
+        "url": "https://sin1.studio/electronic-parts-3d",
+        "score": 61.5,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "46deb916114e24c6",
+        "host": "engine-k6z5abmlp-playcanvas.vercel.app",
+        "url": "https://engine-k6z5abmlp-playcanvas.vercel.app/",
+        "score": 59.0,
+        "tier": null,
+        "classification": "unknown",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      }
+    ],
+    "video-3d": [
+      {
+        "id": "5eb04adc466028de",
+        "host": "lab.edizegemercan.com",
+        "url": "https://lab.edizegemercan.com/posts/nobody",
+        "score": 64.5,
+        "tier": null,
+        "classification": "video-3d",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "76d5e2553f49bb99",
+        "host": "blog.olivierlarose.com",
+        "url": "https://blog.olivierlarose.com/",
+        "score": 64.0,
+        "tier": null,
+        "classification": "video-3d",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
+        "id": "bedf77d365914e94",
+        "host": "agentbattle.dev",
+        "url": "https://agentbattle.dev/exhibition/the-tsunami",
+        "score": 62.5,
+        "tier": null,
+        "classification": "video-3d",
+        "categories": [
+          "other-3d"
+        ],
+        "reference_type": "website"
+      }
+    ]
+  },
+  "by_type": {}
+}

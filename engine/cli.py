@@ -333,6 +333,44 @@ def cmd_queue(args) -> int:
     return 1
 
 
+def cmd_cluster(args) -> int:
+    from .cluster import write_clusters
+    from .store import ReferenceStore
+    res = write_clusters(ReferenceStore().all(), min_support=args.min_support)
+    if args.json:
+        _print_json(json.loads(open(res["path"]).read()))
+    else:
+        print(f"{res['clusters']} clusters (min support {args.min_support}) -> {res['path']}")
+        for c in json.loads(open(res["path"]).read())["clusters"][:12]:
+            print(f"  [{c['support']:>2}] {c['domain']:<12} {c['observation']:<32} "
+                  f"mean={c['mean_quality']} conf={c['confidence']}")
+    return 0
+
+
+def cmd_explore(args) -> int:
+    from .explore import ExploreConfig, explore
+    cfg = ExploreConfig(max_scroll_steps=args.steps, max_screenshots=args.screenshots,
+                        settle_ms=args.settle_ms, max_seconds=args.max_seconds,
+                        hover_probe=not args.no_hover, drag_probe=not args.no_drag)
+    try:
+        res = explore(args.url, out_dir=args.out, config=cfg)
+    except Exception as exc:
+        print(f"explore failed: {exc}")
+        return 1
+    if args.json:
+        _print_json(res)
+    else:
+        print(f"{res['url']}  doc_height={res['doc_height']}  states={len(res['states'])}  "
+              f"interactions={len(res['interactions'])}  {res['elapsed_s']}s")
+        for o in res["observations"]:
+            print(f"  · {o}")
+        for s_ in res["states"]:
+            print(f"  y={s_['scroll_y']:>6}  changed={s_['changed']}  {s_['screenshot']}")
+        for e in res["errors"]:
+            print(f"  ! {e}")
+    return 0 if not res["errors"] else 1
+
+
 def cmd_skill(args) -> int:
     from .skillgen import build
     r = build(args.dist)
@@ -437,6 +475,23 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--per-site-timeout", type=int, default=0)
     p.add_argument("--ids", nargs="*", default=None, help="only these reference ids")
     p.set_defaults(func=cmd_analyze)
+
+    p = sub.add_parser("cluster", help="derive evidence-backed pattern clusters")
+    p.add_argument("--min-support", type=int, default=3)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_cluster)
+
+    p = sub.add_parser("explore", help="bounded scroll/interaction exploration")
+    p.add_argument("url")
+    p.add_argument("--steps", type=int, default=6)
+    p.add_argument("--screenshots", type=int, default=8)
+    p.add_argument("--settle-ms", type=int, default=600)
+    p.add_argument("--max-seconds", type=float, default=45.0)
+    p.add_argument("--no-hover", action="store_true")
+    p.add_argument("--no-drag", action="store_true")
+    p.add_argument("--out", default=None)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_explore)
 
     p = sub.add_parser("queue", help="resumable reference analysis queue")
     qsub = p.add_subparsers(dest="queue_cmd", required=True)

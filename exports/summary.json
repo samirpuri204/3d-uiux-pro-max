@@ -4,8 +4,8 @@
   "active": 1179,
   "by_status": {
     "rejected": 4,
-    "analyzed": 38,
-    "pending": 1141
+    "analyzed": 42,
+    "pending": 1137
   },
   "by_type": {
     "website": 641,
@@ -19,8 +19,8 @@
   },
   "by_classification": {
     "video-3d": 3,
-    "real-time-webgl": 25,
-    "unknown": 1151
+    "real-time-webgl": 29,
+    "unknown": 1147
   },
   "unique_canonical_urls": 1183,
   "duplicate_records": 0,
@@ -31,23 +31,33 @@
   "product_showcases": 0,
   "component_examples": 0,
   "tutorials": 0,
-  "pending": 1141,
-  "inspected": 38,
-  "scored": 38,
-  "unscored": 1141,
+  "pending": 1137,
+  "inspected": 42,
+  "scored": 42,
+  "unscored": 1137,
   "high_quality": 0,
   "failed": 0,
   "rejected": 4,
   "needs_review": 0,
   "with_description": 759,
-  "avg_score": 69.6,
+  "avg_score": 70.0,
   "by_tier": {
     "untiered": 10,
-    "C": 20,
-    "B": 8
+    "C": 23,
+    "B": 9
   },
   "_invariant_ok": true,
-  "generated_at": "2026-12-28T16:18:08.839024+00:00",
+  "generated_at": "2026-12-28T16:24:53.525536+00:00",
+  "rankings": {
+    "scored_pool": 42,
+    "boards": [
+      "overall",
+      "by_category",
+      "by_style",
+      "by_classification",
+      "by_type"
+    ]
+  },
   "patterns": 62,
   "resources": 18
 }

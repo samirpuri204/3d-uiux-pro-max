@@ -106,7 +106,15 @@ def export_all(out_dir: str | Path | None = None) -> dict:
     p.write_text(json.dumps(cat, indent=2, ensure_ascii=False), encoding="utf-8")
     paths_written["resources.json"] = str(p)
 
+    from .rankings import compute as compute_rankings
+    rk = compute_rankings(recs)
+    p = out / "rankings.json"
+    p.write_text(json.dumps(rk, indent=2, ensure_ascii=False), encoding="utf-8")
+    paths_written["rankings.json"] = str(p)
+
     s = summary(store)
+    s["rankings"] = {"scored_pool": rk["scored_pool"],
+                     "boards": [k for k in rk if k not in ("generated_at", "scored_pool", "NOTE")]}
     s["patterns"] = len(pattern_rows)
     s["resources"] = len(cat.get("resources", []))
     p = out / "summary.json"

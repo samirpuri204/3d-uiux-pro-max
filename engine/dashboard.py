@@ -133,6 +133,7 @@ function cards(){
     ['Patterns', fmt(DATA.patterns.length), DATA.patterns.length + ' records'],
     ['Resources', fmt(DATA.resources.length), 'asset catalog'],
     ['Bans', fmt(DATA.policy.hard_bans.length), 'hard rules'],
+    ['Queue', fmt(DATA.queue.total), (DATA.queue.due_now||0) + ' due'],
   ];
   items.forEach(([k,v,sub]) => {
     const c = el('div','card'); c.appendChild(el('div','k',k));
@@ -258,8 +259,13 @@ def _payload() -> dict:
     for f in sorted(paths.PATTERNS_DIR.glob("*.jsonl")):
         for row in paths.read_jsonl(f):
             patterns.append({"_file": f.name, "id": row.get("id"), "name": row.get("name")})
+    from .queue import WorkQueue
+    try:
+        q = WorkQueue().stats()
+    except Exception:
+        q = {"total": 0, "by_state": {}, "due_now": 0}
     cat = load_catalog()
-    return {"summary": summary(store), "references": refs, "patterns": patterns,
+    return {"summary": summary(store), "queue": q, "references": refs, "patterns": patterns,
             "resources": cat.get("resources", []),
             "policy": {"hard_bans": cat.get("policy", {}).get("hard_bans", []),
                        "intake_questions": cat.get("policy", {}).get("user_intake_questions", [])}}

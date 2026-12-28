@@ -69,7 +69,7 @@ is packaged (`3dpm skill`).
 | `exports/` | CSV / JSON / top-100 / summary |
 | `dashboard/index.html` | Self-contained dashboard |
 | `design-system/` | Generated per-project document sets |
-| `tests/` | 144 tests |
+| `tests/` | 164 tests |
 | `docs/IMPLEMENTATION_REPORT.md` | What was built, verified numbers, limitations |
 | `docs/AUDIT_REPORT.md` | Audit: bugs found/fixed, security checks, remaining gaps |
 
@@ -98,6 +98,8 @@ galleries ──► discovery adapters ──► ReferenceStore (dedupe on canon
 ```
 gate       asset gate (context-aware): required / recommended / optional / n-a
 queue      resumable analysis queue: enqueue | run | status | retry | skip
+explore    bounded scroll/interaction exploration of one page (Playwright)
+cluster    derive evidence-backed pattern clusters from analysed DNA
 intake     ready-to-send message asking the user to upload assets
 plan       plan + MASTER.md, SCENE_PLAN.md, ASSETS.md, MOTION.md, PERFORMANCE.md, ANTI_SLOP.md, tokens
 docs       documents only (alias of plan)
