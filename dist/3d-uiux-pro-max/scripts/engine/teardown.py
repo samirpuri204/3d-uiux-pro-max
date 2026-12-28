@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Optional
 
 from . import paths
+from .safety import is_allowed_url, validate_final_url
 from .url_manager import assert_safe_to_fetch, slugify
 from .schema import Observation
 
@@ -182,6 +183,21 @@ class TeardownEngine:
         self.settle_ms = settle_ms
         self.full_page = full_page
 
+    def _guard_page(self, page, blocked: list) -> None:
+        """Abort subresource/iframe/websocket requests that violate egress policy."""
+        def handler(route):
+            req = route.request
+            try:
+                is_main = req.is_navigation_request() and req.frame == page.main_frame
+            except Exception:
+                is_main = False
+            if is_main or is_allowed_url(req.url):
+                route.continue_()
+            else:
+                blocked.append(req.url[:300])
+                route.abort()
+        page.route("**/*", handler)
+
     def inspect(self, url: str, reference_id: str,
                 viewports: Optional[list[str]] = None,
                 reduced_motion: bool = True) -> Observation:
@@ -194,6 +210,7 @@ class TeardownEngine:
         )
         out_dir = self.screenshots_dir / reference_id
         out_dir.mkdir(parents=True, exist_ok=True)
+        blocked_requests: list[str] = []
 
         from playwright.sync_api import sync_playwright, Error as PWError
         with sync_playwright() as p:
@@ -212,9 +229,11 @@ class TeardownEngine:
                                     "Chrome/124.0 Safari/537.36"),
                     )
                     page = ctx.new_page()
+                    self._guard_page(page, blocked_requests)
                     try:
                         page.goto(norm.normalized, timeout=self.nav_timeout_ms,
                                   wait_until="domcontentloaded")
+                        validate_final_url(page.url)
                         page.wait_for_timeout(self.settle_ms)
                         shot = out_dir / f"{vp}.png"
                         page.screenshot(path=str(shot),
@@ -233,6 +252,7 @@ class TeardownEngine:
                     obs.performance = primary_ev.get("perf", {})
                     classification, confidence, tech = _classify_from_evidence(primary_ev)
                     obs.tech_evidence = {
+                        "blocked_requests": blocked_requests[:20],
                         "classification": classification,
                         "confidence": confidence,
                         "libraries": tech,
@@ -250,6 +270,7 @@ class TeardownEngine:
                             viewport=VIEWPORTS["desktop"],
                             reduced_motion="reduce")
                         page = ctx.new_page()
+                        self._guard_page(page, blocked_requests)
                         page.goto(norm.normalized, timeout=self.nav_timeout_ms,
                                   wait_until="domcontentloaded")
                         page.wait_for_timeout(1500)

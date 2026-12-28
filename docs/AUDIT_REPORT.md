@@ -17,6 +17,7 @@ Baseline measured **before** any change: `87 passed` (pytest), branch
 | 7 | `reasoning.search_websites` | Indexed only title/description/host — Design DNA fields, stack, camera/lighting/motion were invisible to search; filters were applied after `top_k`. | High |
 | 8 | `search_websites` | No relevance floor: quality score could surface an unrelated site for any query. | Medium |
 | 9 | `exports.export_all` | `top-100` included unscored records (score 0), sorted after 38 real ones. | Medium |
+| 11 | `analyze.run` watchdog | The `SIGALRM` per-site timeout fired inside Playwright's asyncio callbacks, escaped the `try`, and killed the whole batch — leaving 2 queue jobs stuck in `running` with no recovery path. Found by running the real queue batch, not by tests. | Critical (data stuck) |
 | 10 | repo hygiene | `.venv` (140 MB Playwright binary) and 34 MB of screenshots were committed; first push was rejected by GitHub. Purged in the previous turn. | Medium |
 
 ## B. Bugs fixed
@@ -79,8 +80,14 @@ Baseline measured **before** any change: `87 passed` (pytest), branch
   in-flight job per domain, exponential backoff (60 s × 2ⁿ, capped 24 h),
   max attempts → `dead`, manual retry/skip, atomic JSON persistence, restart
   recovery, corrupt-file tolerance. CLI: `queue enqueue|run|status|retry|skip`.
-- `analyze --ids a b c` to target explicit records; `--per-site-timeout` watchdog
-  (from the previous turn) now used by the queue runner.
+- `analyze --ids a b c` to target explicit records.
+- **Per-site subprocess isolation** (replaces the SIGALRM watchdog): `queue run`
+  spawns one `python -m engine.cli analyze --ids <id>` child per site with
+  `subprocess.run(timeout=…)`; a hung page is killed without touching the batch
+  or the queue file.
+- **`WorkQueue.recover_stale()`**: jobs left `running` by a dead worker are
+  requeued (`failed`, immediately due). Called automatically at the start of
+  `claim()`, so a crash is self-healing on the next run.
 
 ## D. Files modified
 
@@ -111,10 +118,10 @@ None destructive. Additive only:
 
 ```
 $ .venv/bin/python -m pytest
-144 passed in 17.78s
+147 passed in 3.40s
 ```
 
-Baseline was 87 passed. New tests: 28 (P0), 8 (gate), 12 (queue) — 48 added,
+Baseline was 87 passed. New tests: 28 (P0), 8 (gate), 15 (queue) — 51 added,
 0 skipped, 0 weakened assertions. Two existing assertions were updated to the
 new contract and are documented here: (a) `test_plan_without_assets_is_blocked`
 now expects the product-context blocking set `{model, hdri, font, copy}` with
@@ -136,11 +143,18 @@ compares `total`/`active` separately, matching the new stats contract.
 
 ## I. Reference statistics (canonical, from `stats.compute`)
 
-total 1183 · active 1179 · pending 1141 · inspected 38 · scored 38 · rejected 4 ·
-unique canonical URLs 1183 · duplicate records 0 · unique hosts 1096 ·
+After the queue validation batch (4 references, 0 failures):
+
+total 1183 · active 1179 · pending 1137 · inspected 42 · scored 42 · rejected 4 ·
+unique canonical URLs 1183 · duplicate records 0 ·
 websites 641 · community demos 341 · experiments 197 · high quality (S/A) 0 ·
-average score 69.6 · tiers among scored: B 8, C 20, untiered 10 ·
+average score 70.0 · tiers among scored: B 9, C 23, untiered 10 (sums to 42) ·
 `_invariant_ok: true`.
+
+Validation batch log: `queue enqueue --limit 4` → `queue run --jobs 2` (first
+attempt died on the SIGALRM defect, 2 jobs stranded in `running`) → after the
+fix, `--stale-after 0` recovered both, and two runs of `--jobs 2` completed all
+four jobs (`{"done": 4}`).
 
 ## J. Remaining limitations (not done in this pass)
 

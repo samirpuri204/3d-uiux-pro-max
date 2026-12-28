@@ -295,27 +295,40 @@ def cmd_queue(args) -> int:
         print(json.dumps(q.skip(args.job_id)))
         return 0
     if sub == "run":
-        from .analyze import run as analyze_run
+        import subprocess
+        import sys
         from .store import ReferenceStore
+        reclaimed = q.recover_stale(timeout_seconds=args.stale_after)
         claimed = q.claim(limit=args.jobs or 1)
         if not claimed:
             print("queue: nothing due")
             return 0
-        ids = [j["ref_id"] for j in claimed]
-        report = analyze_run(limit=len(ids), only_pending=False, viewports=args.viewports,
-                             reduced_motion=not args.no_reduced_motion, settle_ms=args.settle_ms,
-                             per_site_timeout=args.per_site_timeout, ref_ids=ids)
-        store = ReferenceStore()
-        by_id = {r["id"]: r for r in store.all()}
         ok = failed = 0
+        results = []
         for job in claimed:
-            rec = by_id.get(job["ref_id"], {})
-            if rec.get("status") == "analyzed":
+            # One subprocess per site: a hung page can be killed without taking
+            # the batch (or the queue file) with it.
+            cmd = [sys.executable, "-m", "engine.cli", "analyze", "--ids", job["ref_id"],
+                   "--settle-ms", str(args.settle_ms), "--no-reduced-motion"]
+            if args.viewports:
+                cmd += ["--viewports", *args.viewports]
+            try:
+                proc = subprocess.run(cmd, timeout=args.per_site_timeout,
+                                      capture_output=True, text=True,
+                                      env={**__import__("os").environ, "PYTHONPATH": "."})
+                timed_out = False
+            except subprocess.TimeoutExpired:
+                timed_out = True
+            rec = next((r for r in ReferenceStore().all() if r["id"] == job["ref_id"]), {})
+            if not timed_out and rec.get("status") == "analyzed":
                 q.finish(job["job_id"], True); ok += 1
+                results.append({"job": job["job_id"], "state": "done"})
             else:
-                q.finish(job["job_id"], False, "not analyzed"); failed += 1
-        _print_json({"claimed": len(claimed), "ok": ok, "failed": failed,
-                     "report": report, "queue": q.stats()})
+                err = "timeout" if timed_out else "not analyzed"
+                q.finish(job["job_id"], False, err); failed += 1
+                results.append({"job": job["job_id"], "state": "failed", "error": err})
+        _print_json({"recovered": reclaimed, "claimed": len(claimed), "ok": ok,
+                     "failed": failed, "results": results, "queue": q.stats()})
         return 0 if failed == 0 else 1
     return 1
 
@@ -439,7 +452,8 @@ def build_parser() -> argparse.ArgumentParser:
     q3.add_argument("--viewports", nargs="*", default=None)
     q3.add_argument("--no-reduced-motion", action="store_true")
     q3.add_argument("--settle-ms", type=int, default=1200)
-    q3.add_argument("--per-site-timeout", type=int, default=45)
+    q3.add_argument("--per-site-timeout", type=int, default=60)
+    q3.add_argument("--stale-after", type=int, default=600)
     q3.set_defaults(func=cmd_queue)
     q4 = qsub.add_parser("retry"); q4.add_argument("job_id"); q4.set_defaults(func=cmd_queue)
     q5 = qsub.add_parser("skip"); q5.add_argument("job_id"); q5.set_defaults(func=cmd_queue)

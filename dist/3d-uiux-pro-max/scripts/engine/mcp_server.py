@@ -52,8 +52,16 @@ def _tool_schemas() -> list[dict]:
                             "user. Never build a 3D scene while the gate is blocked."),
             "inputSchema": {
                 "type": "object",
-                "properties": {"assets": {"type": "array", "items": {"type": "string"},
-                                          "description": "file names or kinds the user supplied"}},
+                "properties": {
+                    "assets": {"type": "array", "items": {"type": "string"},
+                               "description": "file names or kinds the user supplied"},
+                    "context": {"type": "string",
+                                "description": "procedural-abstract | interactive-typography | "
+                                               "automotive | architecture | product | portfolio",
+                                "enum": ["procedural-abstract", "interactive-typography",
+                                         "automotive", "architecture", "product", "portfolio",
+                                         "generic"]},
+                    "brief": {"type": "string"}},
                 "required": ["assets"],
             },
         },
@@ -163,7 +171,8 @@ def _tool_schemas() -> list[dict]:
 def _call_tool(name: str, args: dict) -> dict:
     if name == "3d_asset_gate":
         from .reasoning import asset_gate
-        return asset_gate([{"path": a, "kind": a} for a in (args.get("assets") or [])])
+        return asset_gate([{"path": a, "kind": a} for a in (args.get("assets") or [])],
+                          context=args.get("context"), brief=args.get("brief"))
 
     if name == "3d_plan":
         from .reasoning import ReasoningEngine

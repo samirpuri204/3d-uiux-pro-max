@@ -104,8 +104,24 @@ class WorkQueue:
         self.save()
         return {"added": added, "skipped": skipped, "added_count": len(added)}
 
+    def recover_stale(self, timeout_seconds: float = 600) -> list[str]:
+        """Requeue jobs left in `running` by a crashed or killed worker."""
+        now = self.now()
+        recovered = []
+        for j in self.jobs.values():
+            if j["state"] == "running" and now - j.get("started_at", 0) > timeout_seconds:
+                j["state"] = "failed"
+                j["last_error"] = "worker died while running this job"
+                j["next_run_at"] = now          # immediately due
+                j["updated_at"] = now
+                recovered.append(j["job_id"])
+        if recovered:
+            self.save()
+        return recovered
+
     def claim(self, limit: int = 1) -> list[dict]:
         """Reserve up to `limit` due jobs, highest priority first, domain-aware."""
+        self.recover_stale()
         now = self.now()
         candidates = [j for j in self.jobs.values()
                       if (j["state"] in ("queued", "failed") and j.get("next_run_at", 0) <= now)]

@@ -52,33 +52,11 @@ def _write_csv(path: Path, rows: list[dict], columns: list[str]) -> int:
 
 
 def summary(store: ReferenceStore) -> dict:
-    recs = [r for r in store.all() if r.get("status") != "rejected"]
-    by_type: dict[str, int] = {}
-    by_source: dict[str, int] = {}
-    by_class: dict[str, int] = {}
-    by_tier: dict[str, int] = {}
-    by_status: dict[str, int] = {}
-    for r in recs:
-        by_type[r.get("reference_type", "website")] = by_type.get(r.get("reference_type", "website"), 0) + 1
-        by_source[r.get("source_gallery")] = by_source.get(r.get("source_gallery"), 0) + 1
-        by_class[r.get("3d_classification")] = by_class.get(r.get("3d_classification"), 0) + 1
-        t = r.get("quality_tier") or "unscored"
-        by_tier[t] = by_tier.get(t, 0) + 1
-        by_status[r.get("status")] = by_status.get(r.get("status"), 0) + 1
-    scored = [r for r in recs if r.get("quality_score")]
-    return {
-        "generated_at": _now(),
-        "total": len(recs),
-        "by_type": by_type,
-        "by_source": by_source,
-        "by_classification": by_class,
-        "by_tier": by_tier,
-        "by_status": by_status,
-        "analyzed": len(scored),
-        "avg_score": round(sum(r["quality_score"] for r in scored) / len(scored), 1) if scored else 0,
-        "with_description": sum(1 for r in recs if r.get("description")),
-        "unique_hosts": len({r.get("host") for r in recs}),
-    }
+    """Canonical statistics — delegates to engine.stats.compute()."""
+    from .stats import compute
+    s = compute(store.all())
+    s["generated_at"] = _now()
+    return s
 
 
 def export_all(out_dir: str | Path | None = None) -> dict:
@@ -98,7 +76,11 @@ def export_all(out_dir: str | Path | None = None) -> dict:
     p.write_text(json.dumps(flat, indent=2, ensure_ascii=False), encoding="utf-8")
     paths_written["references.json"] = str(p)
 
-    ranked = sorted(flat, key=lambda r: (r["quality_score"] or 0), reverse=True)[:100]
+    # Top-100 contains only records that were inspected and scored. Ranking
+    # discovered-but-unscored URLs would be a popularity contest, not a ranking.
+    scored = [r for r in flat if (r["quality_score"] or 0) > 0
+              and r["status"] not in ("rejected", "permanently-unavailable")]
+    ranked = sorted(scored, key=lambda r: (-(r["quality_score"] or 0), r["id"] or ""))[:100]
     p = out / "top-100.csv"
     _write_csv(p, ranked, CSV_COLUMNS)
     paths_written["top-100.csv"] = str(p)

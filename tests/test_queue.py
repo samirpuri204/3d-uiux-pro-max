@@ -124,3 +124,33 @@ def test_corrupt_queue_file_is_tolerated(tmp_path):
     p.write_text("{not json")
     q = WorkQueue(p)
     assert q.stats()["total"] == 0
+
+
+def test_stale_running_jobs_are_recovered(tmp_path):
+    """A killed worker must not strand jobs in `running` forever."""
+    c = Clock(); q = make(tmp_path, c)
+    q.enqueue(["a"])
+    job = q.claim(1)[0]
+    assert job["state"] == "running"
+    assert q.recover_stale(timeout_seconds=600) == []          # still fresh
+    c.advance(601)
+    assert q.recover_stale(timeout_seconds=600) == [job["job_id"]]
+    rec = q.jobs[job["job_id"]]
+    assert rec["state"] == "failed"
+    assert "worker died" in rec["last_error"]
+    assert q.claim(1)  # immediately claimable again
+
+
+def test_claim_auto_recovers_stale_jobs(tmp_path):
+    c = Clock(); q = make(tmp_path, c)
+    q.enqueue(["a"])
+    q.claim(1)
+    c.advance(700)
+    q2 = WorkQueue(tmp_path / "jobs.json", now=c)
+    assert len(q2.claim(1)) == 1          # claim() calls recover_stale first
+
+
+def test_analyze_has_no_sigalrm_watchdog():
+    """Regression: SIGALRM fired inside Playwright's asyncio loop and killed the batch."""
+    src = (Path(__file__).resolve().parents[1] / "engine" / "analyze.py").read_text()
+    assert "signal.setitimer" not in src and "signal.signal(" not in src

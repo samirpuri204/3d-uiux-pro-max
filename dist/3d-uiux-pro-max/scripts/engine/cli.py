@@ -18,21 +18,29 @@ def _print_json(obj) -> None:
 def cmd_gate(args) -> int:
     from .reasoning import asset_gate
     assets = [{"path": a, "kind": a} for a in (args.assets or [])]
-    gate = asset_gate(assets)
+    gate = asset_gate(assets, context=getattr(args, "context", None),
+                      brief=getattr(args, "brief", None))
     if args.json:
         _print_json(gate)
         return 0 if gate["ready"] else 2
-    print(f"Asset gate: {gate['status'].upper()}")
-    print(f"Supplied: {', '.join(gate['supplied']) or '—'}")
+    print(f"Asset gate: {gate['status'].upper()}  (context: {gate['context']})")
+    print("")
+    for s_ in gate["slots"]:
+        mark = "ok" if s_["satisfied"] else ("MISSING" if s_["level"] == "required" else "absent")
+        print(f"  [{s_['level']:<16}] {s_['slot']:<10} {mark}")
+    for r in gate.get("rejected") or []:
+        print(f"  rejected: {r['asset']} — {r['reason']}")
     if gate["missing"]:
-        print("\nMissing — ask the user for these:")
+        print("\nBlocking — ask the user for:")
         for m in gate["missing"]:
             print(f"  • {m['label']}")
             print(f"      why: {m['why']}")
-            print(f"      ask: {m.get('ask', '')}")
         print("\nQuestions to send:")
         for q in gate["intake_questions"]:
             print(f"  - {q}")
+    if gate.get("missing_recommended"):
+        print("\nRecommended, not blocking: " +
+              ", ".join(m["label"] for m in gate["missing_recommended"]))
     print(f"\nRule: {gate['rule']}")
     return 0 if gate["ready"] else 2
 
@@ -47,7 +55,8 @@ def cmd_plan(args) -> int:
     from .reasoning import ReasoningEngine
     from .design_system import generate, slugify
     assets = [{"path": a, "kind": a} for a in (args.assets or [])]
-    plan = ReasoningEngine().plan(args.brief, args.name, assets=assets)
+    plan = ReasoningEngine().plan(args.brief, args.name, assets=assets,
+                                  context=getattr(args, "context", None))
     slug = args.slug or slugify(args.name or args.brief)
     out_dir = args.out or str(paths.output_root() / "design-system" / slug)
     written = generate(plan, out_dir, slug=slug, assets=assets, force=args.force)
@@ -62,7 +71,7 @@ def cmd_plan(args) -> int:
             print(f"  {k}")
     if plan["status"] != "ready":
         print("\nBLOCKED on assets. Missing: " +
-              ", ".join(m["kind"] for m in plan["asset_gate"]["missing"]))
+              ", ".join(m["slot"] for m in plan["asset_gate"]["missing"]))
         print("Ask the user, then re-run with --assets <files>.")
     return 0
 
@@ -74,6 +83,18 @@ def cmd_docs(args) -> int:
 
 def cmd_search(args) -> int:
     from .knowledge import KnowledgeBase
+    if args.domain in ("website", "websites", "reference", "references"):
+        from .reasoning import Search3D
+        rows = Search3D().search_websites(args.query, top_k=args.top, explain=True)
+        if args.json:
+            _print_json(rows)
+            return 0 if rows else 1
+        if not rows:
+            print("No reference matched.")
+            return 1
+        for r in rows:
+            print(f"{r['host']}  [{(r.get('_why') or {}).get('matched_terms')}]  {r['url']}")
+        return 0
     kb = KnowledgeBase()
     if args.domain:
         rows = kb.search_patterns(args.query, args.domain, top_k=args.top)
@@ -95,22 +116,53 @@ def cmd_search(args) -> int:
 
 def cmd_refs(args) -> int:
     from .reasoning import Search3D
-    rows = Search3D().search_websites(args.query, top_k=args.top,
-                                      min_tier=args.tier,
-                                      require_realtime=args.realtime)
-    if args.type:
-        rows = [r for r in rows if r.get("reference_type", "website") == args.type] or rows
+    from .schema import CATEGORIES, REFERENCE_TYPES
+
+    if args.type and args.type not in REFERENCE_TYPES:
+        print(f"error: unknown --type {args.type!r}. valid: {', '.join(sorted(REFERENCE_TYPES))}")
+        return 2
+    if args.category:
+        bad = [c for c in args.category if c not in CATEGORIES]
+        if bad:
+            print(f"error: unknown --category {bad}. valid: {', '.join(sorted(CATEGORIES))}")
+            return 2
+
+    try:
+        rows = Search3D().search_websites(
+            args.query, top_k=args.top, min_tier=args.tier,
+            require_realtime=args.realtime,
+            types=[args.type] if args.type else None,
+            categories=args.category or None,
+            explain=args.explain)
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 2
+
     if args.json:
         _print_json(rows)
-        return 0
+        return 0 if rows else 1
     if not rows:
-        print("No reference matched.")
+        filters = []
+        if args.type:
+            filters.append(f"type={args.type}")
+        if args.category:
+            filters.append("category=" + ",".join(args.category))
+        if args.tier:
+            filters.append(f"tier>={args.tier}")
+        suffix = f" (filters: {', '.join(filters)})" if filters else ""
+        print(f"No reference matched{suffix}. Filters are never dropped — "
+              f"try removing one or broadening the query.")
         return 1
     for r in rows:
-        print(f"{r['quality_score']:>3} {r.get('quality_tier') or '-':1} {r['host']:<32} "
+        print(f"{r['quality_score']:>3} {r.get('quality_tier') or '-':1} "
+              f"{r.get('reference_type', 'website'):<15} {r['host']:<32} "
               f"{r['3d_classification']:<18} {r['url']}")
         if r.get("description"):
             print(f"    {r['description'][:160]}")
+        if args.explain and r.get("_why"):
+            w = r["_why"]
+            print(f"    why: matched {w['matched_terms'] or '[' + ' '.join(w['missing_terms']) + ']'}, "
+                  f"kw={w['keyword']}, quality+{w['quality_boost']}, conf+{w['confidence_boost']}")
     return 0
 
 
@@ -194,10 +246,10 @@ def cmd_dashboard(args) -> int:
 
 def cmd_stats(args) -> int:
     from .store import ReferenceStore
-    from .exports import summary
+    from .stats import compute
     from .knowledge import KnowledgeBase
     from . import assets as A
-    s = summary(ReferenceStore())
+    s = compute(ReferenceStore().all())
     s["patterns"] = sum(KnowledgeBase().domain_counts().values())
     s["resources"] = A.stats()
     _print_json(s)
@@ -215,9 +267,70 @@ def cmd_analyze(args) -> int:
     from .analyze import run
     report = run(args.limit, only_pending=not args.all, viewports=args.viewports,
                  reduced_motion=not args.no_reduced_motion, settle_ms=args.settle_ms,
-                 per_site_timeout=args.per_site_timeout)
+                 per_site_timeout=args.per_site_timeout, ref_ids=args.ids or None)
     _print_json(report)
     return 0
+
+
+def cmd_queue(args) -> int:
+    from .queue import WorkQueue, enqueue_pending
+    from .store import ReferenceStore
+    q = WorkQueue()
+    sub = args.queue_cmd
+    if sub == "status":
+        _print_json(q.stats())
+        return 0
+    if sub == "enqueue":
+        if args.ids:
+            res = q.enqueue(args.ids, priority=args.priority or 0)
+        else:
+            res = enqueue_pending(ReferenceStore(), limit=args.limit or 50,
+                                  reference_types=args.types or None, queue=q)
+        _print_json(res)
+        return 0
+    if sub == "retry":
+        print(json.dumps(q.retry(args.job_id)))
+        return 0
+    if sub == "skip":
+        print(json.dumps(q.skip(args.job_id)))
+        return 0
+    if sub == "run":
+        import subprocess
+        import sys
+        from .store import ReferenceStore
+        reclaimed = q.recover_stale(timeout_seconds=args.stale_after)
+        claimed = q.claim(limit=args.jobs or 1)
+        if not claimed:
+            print("queue: nothing due")
+            return 0
+        ok = failed = 0
+        results = []
+        for job in claimed:
+            # One subprocess per site: a hung page can be killed without taking
+            # the batch (or the queue file) with it.
+            cmd = [sys.executable, "-m", "engine.cli", "analyze", "--ids", job["ref_id"],
+                   "--settle-ms", str(args.settle_ms), "--no-reduced-motion"]
+            if args.viewports:
+                cmd += ["--viewports", *args.viewports]
+            try:
+                proc = subprocess.run(cmd, timeout=args.per_site_timeout,
+                                      capture_output=True, text=True,
+                                      env={**__import__("os").environ, "PYTHONPATH": "."})
+                timed_out = False
+            except subprocess.TimeoutExpired:
+                timed_out = True
+            rec = next((r for r in ReferenceStore().all() if r["id"] == job["ref_id"]), {})
+            if not timed_out and rec.get("status") == "analyzed":
+                q.finish(job["job_id"], True); ok += 1
+                results.append({"job": job["job_id"], "state": "done"})
+            else:
+                err = "timeout" if timed_out else "not analyzed"
+                q.finish(job["job_id"], False, err); failed += 1
+                results.append({"job": job["job_id"], "state": "failed", "error": err})
+        _print_json({"recovered": reclaimed, "claimed": len(claimed), "ok": ok,
+                     "failed": failed, "results": results, "queue": q.stats()})
+        return 0 if failed == 0 else 1
+    return 1
 
 
 def cmd_skill(args) -> int:
@@ -241,6 +354,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("gate", help="asset gate")
     p.add_argument("--assets", nargs="*", default=[])
+    p.add_argument("--context", default=None)
+    p.add_argument("--brief", default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_gate)
 
@@ -255,6 +370,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--slug", default=None)
         p.add_argument("--assets", nargs="*", default=[])
         p.add_argument("--out", default=None)
+        p.add_argument("--context", default=None)
         p.add_argument("--force", action="store_true")
         p.add_argument("--json", action="store_true")
         p.set_defaults(func=cmd_plan if name == "plan" else cmd_docs)
@@ -273,6 +389,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--type", default=None,
                    choices=["website", "experiment", "community-demo", "studio"])
     p.add_argument("--realtime", action="store_true")
+    p.add_argument("--category", nargs="*", default=None,
+                   help="require these categories (all must match)")
+    p.add_argument("--explain", action="store_true",
+                   help="print why each result was retrieved")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_refs)
 
@@ -315,7 +435,28 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-reduced-motion", action="store_true")
     p.add_argument("--settle-ms", type=int, default=2500)
     p.add_argument("--per-site-timeout", type=int, default=0)
+    p.add_argument("--ids", nargs="*", default=None, help="only these reference ids")
     p.set_defaults(func=cmd_analyze)
+
+    p = sub.add_parser("queue", help="resumable reference analysis queue")
+    qsub = p.add_subparsers(dest="queue_cmd", required=True)
+    q1 = qsub.add_parser("status"); q1.set_defaults(func=cmd_queue)
+    q2 = qsub.add_parser("enqueue")
+    q2.add_argument("--ids", nargs="*", default=None)
+    q2.add_argument("--limit", type=int, default=50)
+    q2.add_argument("--priority", type=int, default=0)
+    q2.add_argument("--types", nargs="*", default=None)
+    q2.set_defaults(func=cmd_queue)
+    q3 = qsub.add_parser("run")
+    q3.add_argument("--jobs", type=int, default=3)
+    q3.add_argument("--viewports", nargs="*", default=None)
+    q3.add_argument("--no-reduced-motion", action="store_true")
+    q3.add_argument("--settle-ms", type=int, default=1200)
+    q3.add_argument("--per-site-timeout", type=int, default=60)
+    q3.add_argument("--stale-after", type=int, default=600)
+    q3.set_defaults(func=cmd_queue)
+    q4 = qsub.add_parser("retry"); q4.add_argument("job_id"); q4.set_defaults(func=cmd_queue)
+    q5 = qsub.add_parser("skip"); q5.add_argument("job_id"); q5.set_defaults(func=cmd_queue)
 
     p = sub.add_parser("skill", help="build the distributable skill folder + zip")
     p.add_argument("--dist", default=None)

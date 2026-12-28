@@ -84,18 +84,15 @@ def run(limit: int | None, only_pending: bool, viewports, reduced_motion,
         targets = targets[:limit]
     done = 0
     report = {"analyzed": 0, "failed": 0, "started_at": _now()}
-    use_alarm = per_site_timeout and hasattr(signal, "SIGALRM")
+    # NOTE: a SIGALRM watchdog is deliberately NOT used here. The signal can be
+    # delivered inside Playwright's asyncio callbacks, where the exception
+    # escapes the try/except and kills the whole batch (observed: jobs left in
+    # `running`). Per-site isolation is done by the queue runner in a
+    # subprocess instead; `per_site_timeout` is accepted for compatibility.
     for rec in targets:
         try:
-            if use_alarm:
-                signal.signal(signal.SIGALRM, _alarm)
-                signal.setitimer(signal.ITIMER_REAL, per_site_timeout)
-            try:
-                result = analyze_reference(engine, store, rec, viewports=viewports,
-                                           reduced_motion=reduced_motion)
-            finally:
-                if use_alarm:
-                    signal.setitimer(signal.ITIMER_REAL, 0)
+            result = analyze_reference(engine, store, rec, viewports=viewports,
+                                       reduced_motion=reduced_motion)
             paths.append_jsonl(paths.OBSERVATIONS_FILE, result["observation"])
             paths.append_jsonl(paths.QUALITY_SCORES_FILE, result["score"])
             report["analyzed"] += 1

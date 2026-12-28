@@ -11,9 +11,25 @@ import urllib.request
 from collections import defaultdict
 
 from ..url_manager import assert_safe_to_fetch, UnsafeURLError
+from ..safety import is_allowed_url, validate_redirect_target
 
 _UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Re-validates every redirect hop (urllib's default follows blindly)."""
+
+    max_redirections = 5
+    max_repeats = 2
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        validate_redirect_target(req.full_url, newurl)   # raises UnsafeURLError
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _opener() -> urllib.request.OpenerDirector:
+    return urllib.request.build_opener(_SafeRedirectHandler())
 
 _last_hit: dict[str, float] = defaultdict(float)
 MIN_INTERVAL = 1.0           # seconds between hits to the same host
@@ -35,8 +51,10 @@ def fetch_text(url: str, *, timeout: int = 25, resolve: bool = False,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9",
     })
+    if not is_allowed_url(norm.normalized):
+        raise UnsafeURLError(f"blocked by egress policy: {norm.normalized}")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with _opener().open(req, timeout=timeout) as resp:
             data = resp.read(MAX_BYTES)
     finally:
         _last_hit[host] = time.time()
@@ -65,8 +83,10 @@ def head_ok(url: str, *, timeout: int = 15, resolve: bool = True) -> tuple[bool,
         "User-Agent": _UA, "Range": "bytes=0-2048",
         "Accept": "text/html,*/*;q=0.8",
     })
+    if not is_allowed_url(norm.normalized):
+        return (False, 0)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with _opener().open(req, timeout=timeout) as resp:
             resp.read(2048)
             return (200 <= resp.status < 400, resp.status)
     except urllib.error.HTTPError as e:
