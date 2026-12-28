@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "threejsai": {
+      "last_run": "2026-12-28T14:17:58.338762+00:00",
+      "last_added": 24,
+      "cumulative_discovered": 73
+    },
+    "curated_studios": {
+      "last_run": "2026-12-28T14:17:58.338762+00:00",
+      "last_added": 29,
+      "cumulative_discovered": 30
+    },
+    "threejsresources": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 14,
+      "cumulative_discovered": 18
+    },
+    "godly": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 24,
+      "cumulative_discovered": 25
+    },
+    "savedesign": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 3,
+      "cumulative_discovered": 4
+    },
+    "motion3d": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 0,
+      "cumulative_discovered": 3
+    },
+    "webmotion3d": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 1,
+      "cumulative_discovered": 22
+    }
+  },
+  "updated_at": "2026-12-28T14:18:12.734621+00:00"
+}
