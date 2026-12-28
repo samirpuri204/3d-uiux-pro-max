@@ -18,7 +18,7 @@ CODE_EXT = {".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".html", ".css",
             ".scss", ".glsl", ".vert", ".frag"}
 
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", ".svelte-kit",
-             "coverage", ".venv", "venv", "__pycache__"}
+             "coverage", ".venv", "venv", "__pycache__", "vendor", "third_party"}
 
 
 @dataclass

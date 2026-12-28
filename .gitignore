@@ -9,3 +9,5 @@ upstream/
 data/screenshots/**
 logs/
 dist/*.zip
+projects/*/node_modules/
+.vercel/

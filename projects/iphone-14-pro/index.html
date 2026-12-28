@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone 14 Pro Max — 3D study</title>
+<meta name="description" content="An interactive 3D study of the iPhone 14 Pro Max: Deep Purple stainless steel frame, 48MP camera system, 6.7-inch Super Retina XDR display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="importmap">
+{"imports": {"three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/"}}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <span class="nav__mark">iPhone&nbsp;14&nbsp;Pro&nbsp;Max</span>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#specs">Specs</a>
+    <a href="#finishes">Finishes</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero__copy">
+      <p class="eyebrow">6.7-inch Super Retina XDR · Always-On</p>
+      <h1>48 megapixels, a 6.7-inch Always-On display, and 240 grams of stainless steel.</h1>
+      <p class="lede">A16 Bionic, the Dynamic Island, and a main camera that shoots 24mm at f/1.78. It starts on the camera array and turns to the display as you scroll.</p>
+      <div class="cta">
+        <a class="btn" href="#specs">See the specs</a>
+        <span class="hint">Drag-free: scroll to rotate</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" tabindex="0" role="img"
+         aria-label="Interactive 3D model of an iPhone 14 Pro Max in Deep Purple, shown upright.">
+      <img class="stage__poster" src="assets/poster.png" width="1020" height="1100"
+           alt="" fetchpriority="high" decoding="async">
+      <canvas class="stage__canvas" aria-hidden="true"></canvas>
+      <p class="stage__label" id="finishLabel">Deep Purple</p>
+    </div>
+  </section>
+
+  <section class="specs" id="specs">
+    <h2 class="specs__title">What is inside</h2>
+    <div class="specs__grid">
+      <article><p class="k">Display</p><p class="v">6.7″</p><p class="d">Super Retina XDR, 2796 × 1290 at 460 ppi, 1–120Hz ProMotion, Always-On.</p></article>
+      <article><p class="k">Chip</p><p class="v">A16 Bionic</p><p class="d">6-core CPU, 5-core GPU, 16-core Neural Engine, 4nm.</p></article>
+      <article><p class="k">Main camera</p><p class="v">48MP</p><p class="d">f/1.78, 24mm, sensor-shift OIS, 2× lossless crop.</p></article>
+      <article><p class="k">Telephoto</p><p class="v">3×</p><p class="d">12MP f/2.8 optical zoom, plus a 12MP f/2.2 ultra wide.</p></article>
+      <article><p class="k">Battery</p><p class="v">4,323 mAh</p><p class="d">Up to 29 hours of video playback, 27W wired, 15W MagSafe.</p></article>
+      <article><p class="k">Body</p><p class="v">240 g</p><p class="d">160.7 × 77.6 × 7.85 mm, surgical-grade stainless steel band, Ceramic Shield front.</p></article>
+    </div>
+  </section>
+
+  <section class="finishes" id="finishes">
+    <h2 class="finishes__title">Four finishes</h2>
+    <p class="finishes__lede">Pick one — the frame material changes on the model above.</p>
+    <div class="swatches" role="group" aria-label="Choose a finish">
+      <button class="swatch" data-color="#4E4459" data-name="Deep Purple" aria-pressed="true">
+        <span class="swatch__chip" style="--c:#4E4459"></span>Deep Purple</button>
+      <button class="swatch" data-color="#2E2C2F" data-name="Space Black" aria-pressed="false">
+        <span class="swatch__chip" style="--c:#2E2C2F"></span>Space Black</button>
+      <button class="swatch" data-color="#E3E4E6" data-name="Silver" aria-pressed="false">
+        <span class="swatch__chip" style="--c:#E3E4E6"></span>Silver</button>
+      <button class="swatch" data-color="#F2E2C4" data-name="Gold" aria-pressed="false">
+        <span class="swatch__chip" style="--c:#F2E2C4"></span>Gold</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Unofficial concept page. Not affiliated with Apple Inc. iPhone is a trademark of Apple Inc.
+     The 3D model is an authored approximation, not Apple CAD; no Apple imagery is used.</p>
+  <p class="foot__meta">Built with <a href="https://threejs.org/">three.js</a> r169 ·
+     HDRI <a href="https://polyhaven.com/a/blocky_photo_studio">blocky_photo_studio</a> (CC0) ·
+     Type: Inter Tight</p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

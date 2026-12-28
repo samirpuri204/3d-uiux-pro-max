@@ -1,0 +1,41 @@
+/* 3D UI/UX Pro Max — generated tokens. Brand palette is REQUIRED to be replaced. */
+:root {
+  --color-bg: #0B0A09;
+  --color-surface: #141210;
+  --color-ink: #F5F1E8;
+  --color-muted: #A79E8F;
+  --color-line: #26221C;
+  --color-accent: #C8A45C;
+
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --step-display: clamp(2.6rem, 7vw, 7rem);
+  --text-body: 1.0625rem;
+  --leading-body: 1.55;
+  --measure: 62ch;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-9: 96px; --space-10: 128px;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 14px;
+
+  --dur-fast: 180ms; --dur-base: 420ms;
+  --dur-slow: 900ms; --dur-scene: 1600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-scene: power2.inOut;
+
+  /* 3D scene tokens (read by the renderer, not CSS-only) */
+  --scene-fov: 35;
+  --scene-dpr-max-desktop: 1.75;
+  --scene-dpr-max-mobile: 1.5;
+  --scene-exposure: 1.0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --dur-scene: 1ms; }
+}
