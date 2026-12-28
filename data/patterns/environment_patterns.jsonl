@@ -1,0 +1,2 @@
+{"id": "infinite-void", "name": "Infinite Void", "keywords": ["void", "infinite", "dark", "floor", "fog", "horizon"], "technique": "Object floats in a fog-faded infinite ground plane for focus.", "source": "observed"}
+{"id": "gradient-sky-dome", "name": "Gradient Sky Dome", "keywords": ["sky", "gradient", "dome", "atmosphere", "environment"], "technique": "Gradient dome / sky shader sets atmosphere and ambient tint.", "source": "observed"}

@@ -34,7 +34,22 @@
       "last_run": "2026-12-28T14:18:12.734621+00:00",
       "last_added": 1,
       "cumulative_discovered": 22
+    },
+    "mesh3d": {
+      "last_run": "2026-12-28T14:56:51.224831+00:00",
+      "last_added": 550,
+      "cumulative_discovered": 565
+    },
+    "threejs_community": {
+      "last_run": "2026-12-28T15:17:21.567424+00:00",
+      "last_added": 341,
+      "cumulative_discovered": 380
+    },
+    "mesh3d_experiments": {
+      "last_run": "2026-12-28T15:22:13.874895+00:00",
+      "last_added": 197,
+      "cumulative_discovered": 201
     }
   },
-  "updated_at": "2026-12-28T14:18:12.734621+00:00"
+  "updated_at": "2026-12-28T15:22:13.874895+00:00"
 }

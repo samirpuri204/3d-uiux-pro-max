@@ -1,0 +1,682 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-28T15:19:59.140220+00:00",
+  "policy": {
+    "asset_first": true,
+    "summary": "A 3D site is built from the client's own material: product photos, GLB models, HDRIs, textures, renders, video, logo, type. The agent must inventory real assets BEFORE any scene or layout decision, and must never fill the gap with default geometry.",
+    "hard_bans": [
+      {
+        "id": "procedural-primitive-hero",
+        "rule": "No hero built from default primitives (TorusKnot, Icosahedron, Sphere, Torus, Box, Cone, Dodecahedron, Octahedron, Capsule) in wireframe or glossy default material.",
+        "why": "It is the single most recognisable AI-generated 3D tell. It says nothing about the brand and reads as a placeholder.",
+        "instead": "Use the client's product GLB, a scanned/photogrammetry asset, or a real HDRI-lit object; if no asset exists, ask for one before designing."
+      },
+      {
+        "id": "moving-shape-backdrop",
+        "rule": "No full-screen animated circle / triangle / blob / wave gradient used as a background.",
+        "why": "Decorative motion with no informational or brand role; indistinguishable from a template.",
+        "instead": "Motion must carry the narrative: camera travel through a real space, a product rotating on its own axis, a scroll-driven assembly."
+      },
+      {
+        "id": "random-particle-cloud",
+        "rule": "No random-position Points/particle field as the main visual.",
+        "why": "Zero content, heavy on mobile GPUs, looks like every WebGL demo since 2014.",
+        "instead": "If particles are meaningful (dust in a light beam, data density), place them from a real source and budget them."
+      },
+      {
+        "id": "placeholder-lorem",
+        "rule": "No lorem ipsum, no 'Futuristic / Immersive / Cutting-edge' copy, no fake metrics.",
+        "why": "Copy is part of the design. Invented copy hides missing content and produces generic layouts.",
+        "instead": "Ask for real headline, offer, proof and CTA. Ship with a short real draft the client can edit."
+      },
+      {
+        "id": "default-material-look",
+        "rule": "No untextured MeshStandardMaterial with default grey/white, no MeshNormalMaterial, no rainbow env map.",
+        "why": "Untextured primitives read as 'not finished'.",
+        "instead": "PBR material from a real texture set (ambientCG/Poly Haven) or a baked texture from the client's product."
+      }
+    ],
+    "user_intake_questions": [
+      "Do you have a 3D model of the product? (.glb/.gltf preferred, .obj/.fbx/.blend also fine)",
+      "Can you send product photos from several angles? (even phone photos work as texture/reference)",
+      "Do you have a logo file? (SVG or high-res PNG with transparency)",
+      "Any brand fonts, colour codes or brand book?",
+      "Do you have renders, video, or footage of the product in use?",
+      "What is the one thing on this page the visitor must understand in 3 seconds?",
+      "Do you have a studio/outdoor HDRI or should I pick a CC0 one?"
+    ],
+    "fallback_order": [
+      "1. Client-supplied assets (always first).",
+      "2. Client website / press kit / existing brand material.",
+      "3. CC0 library from this catalog, pulled with `3dpm resource pull` and recorded in ASSETS.md.",
+      "4. If none of the above exists: stop and ask. Do not substitute primitives."
+    ],
+    "attribution_note": "CC0 needs no credit but recording the source URL in ASSETS.md is required by this skill so the client can re-download or replace it."
+  },
+  "categories": {
+    "hdri": "Environment lighting / reflections. One good HDRI replaces a pile of fake lights.",
+    "model": "Ready-made 3D geometry (.glb/.gltf/.obj).",
+    "texture": "PBR texture sets: albedo, normal, roughness, AO, displacement.",
+    "font": "Typefaces for DOM and for 3D text.",
+    "image": "Photography / placeholder imagery.",
+    "video": "Stock or rendered footage.",
+    "tool": "Authoring / conversion tools the agent or client may need."
+  },
+  "resources": [
+    {
+      "id": "polyhaven-hdri",
+      "name": "Poly Haven HDRI library",
+      "category": "hdri",
+      "provider": "Poly Haven",
+      "license": "CC0",
+      "attribution_required": false,
+      "page": "https://polyhaven.com/hdris",
+      "api": "https://api.polyhaven.com/assets?t=hdris",
+      "files_api": "https://api.polyhaven.com/files/{asset_id}",
+      "example_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_03_1k.hdr",
+      "example_asset": "studio_small_03",
+      "pull": "3dpm resource pull polyhaven-hdri --query studio --resolution 1k --out assets/hdri",
+      "tags": [
+        "hdri",
+        "environment",
+        "lighting",
+        "reflection",
+        "studio",
+        "outdoor",
+        "ibl"
+      ],
+      "best_for": [
+        "product",
+        "automotive",
+        "interior",
+        "architecture",
+        "any PBR scene"
+      ],
+      "notes": "1088 HDRIs. /files/{id} returns exact download URLs per resolution (1k/2k/4k/8k) and format (.hdr/.exr). Use 1k on mobile, 2k desktop, 4k only for hero close-ups.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_03_1k.hdr",
+          "ok": true,
+          "status": 206
+        },
+        {
+          "url": "https://api.polyhaven.com/assets?t=hdris",
+          "ok": true,
+          "status": 206
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:41.616281+00:00"
+    },
+    {
+      "id": "polyhaven-models",
+      "name": "Poly Haven model library",
+      "category": "model",
+      "provider": "Poly Haven",
+      "license": "CC0",
+      "attribution_required": false,
+      "page": "https://polyhaven.com/models",
+      "api": "https://api.polyhaven.com/assets?t=models",
+      "files_api": "https://api.polyhaven.com/files/{asset_id}",
+      "example_url": null,
+      "pull": "3dpm resource pull polyhaven-models --query chair --out assets/models",
+      "tags": [
+        "model",
+        "glb",
+        "gltf",
+        "props",
+        "furniture",
+        "photogrammetry",
+        "pbr"
+      ],
+      "best_for": [
+        "interior",
+        "product staging",
+        "props",
+        "environment set dressing"
+      ],
+      "notes": "522 models. Files API returns gltf/blend/fbx/usd variants with textures; prefer the gltf variant and run Draco/meshopt afterwards.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://api.polyhaven.com/assets?t=models",
+          "ok": true,
+          "status": 206
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:42.669352+00:00"
+    },
+    {
+      "id": "polyhaven-textures",
+      "name": "Poly Haven texture library",
+      "category": "texture",
+      "provider": "Poly Haven",
+      "license": "CC0",
+      "attribution_required": false,
+      "page": "https://polyhaven.com/textures",
+      "api": "https://api.polyhaven.com/assets?t=textures",
+      "files_api": "https://api.polyhaven.com/files/{asset_id}",
+      "example_url": null,
+      "pull": "3dpm resource pull polyhaven-textures --query wood --out assets/textures",
+      "tags": [
+        "texture",
+        "pbr",
+        "albedo",
+        "normal",
+        "roughness",
+        "seamless"
+      ],
+      "best_for": [
+        "materials",
+        "floors",
+        "walls",
+        "fabric"
+      ],
+      "notes": "Seamless PBR sets with displacement maps.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://api.polyhaven.com/assets?t=textures",
+          "ok": true,
+          "status": 206
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:43.844625+00:00"
+    },
+    {
+      "id": "ambientcg-materials",
+      "name": "ambientCG PBR materials",
+      "category": "texture",
+      "provider": "ambientCG",
+      "license": "CC0",
+      "attribution_required": false,
+      "page": "https://ambientcg.com/",
+      "api": "https://ambientcg.com/api/v2/full_json?type=Material&limit=24&include=downloadData",
+      "example_url": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip",
+      "pull": "3dpm resource pull ambientcg-materials --query metal --resolution 1K --out assets/textures",
+      "tags": [
+        "texture",
+        "pbr",
+        "metal",
+        "fabric",
+        "concrete",
+        "wood",
+        "plastic",
+        "tiles"
+      ],
+      "best_for": [
+        "materials",
+        "product surfaces",
+        "floors"
+      ],
+      "notes": "API v2: foundAssets[].downloadFolders -> downloadFiletypeCategories -> downloads. Direct file pattern: https://ambientcg.com/get?file={assetId}_{res}-JPG.zip. Use 1K for web, 2K max for hero.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip",
+          "ok": true,
+          "status": 206
+        },
+        {
+          "url": "https://ambientcg.com/api/v2/full_json?type=Material&limit=24&include=downloadData",
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:47.166758+00:00"
+    },
+    {
+      "id": "ambientcg-hdri",
+      "name": "ambientCG HDRIs",
+      "category": "hdri",
+      "provider": "ambientCG",
+      "license": "CC0",
+      "attribution_required": false,
+      "page": "https://ambientcg.com/",
+      "api": "https://ambientcg.com/api/v2/full_json?type=HDRI&limit=24&include=downloadData",
+      "example_url": null,
+      "tags": [
+        "hdri",
+        "environment",
+        "lighting"
+      ],
+      "best_for": [
+        "studio product lighting",
+        "interiors"
+      ],
+      "notes": "Second source when Poly Haven's category mix does not fit.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://ambientcg.com/api/v2/full_json?type=HDRI&limit=24&include=downloadData",
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:49.437038+00:00"
+    },
+    {
+      "id": "khronos-gltf-samples",
+      "name": "Khronos glTF Sample Assets",
+      "category": "model",
+      "provider": "Khronos Group",
+      "license": "Mixed (per-model, mostly CC-BY 4.0 / CC0)",
+      "attribution_required": true,
+      "page": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "api": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/model-index.json",
+      "example_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb",
+      "pull": "3dpm resource pull khronos-gltf-samples --query helmet --out assets/models",
+      "tags": [
+        "model",
+        "glb",
+        "gltf",
+        "pbr",
+        "reference",
+        "test"
+      ],
+      "best_for": [
+        "material/lighting tests",
+        "loader tests",
+        "reference geometry"
+      ],
+      "notes": "157 models. Use for pipeline tests and material studies, not as a client hero. Check each model's LICENSE.md.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb",
+          "ok": true,
+          "status": 206
+        },
+        {
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/model-index.json",
+          "ok": true,
+          "status": 206
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:51.119596+00:00"
+    },
+    {
+      "id": "modelviewer-shared-assets",
+      "name": "Google model-viewer shared assets",
+      "category": "model",
+      "provider": "Google",
+      "license": "Apache-2.0 / CC (see repo)",
+      "attribution_required": true,
+      "page": "https://modelviewer.dev/",
+      "api": null,
+      "example_url": "https://modelviewer.dev/shared-assets/models/Astronaut.glb",
+      "tags": [
+        "model",
+        "glb",
+        "test",
+        "astronaut",
+        "robot"
+      ],
+      "best_for": [
+        "quick loader tests",
+        "<model-viewer> experiments"
+      ],
+      "notes": "Small stable GLBs for smoke tests.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://modelviewer.dev/shared-assets/models/Astronaut.glb",
+          "ok": true,
+          "status": 206
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:51.332721+00:00"
+    },
+    {
+      "id": "drei-assets",
+      "name": "pmndrs drei-assets (HDRIs + models for R3F)",
+      "category": "hdri",
+      "provider": "pmndrs",
+      "license": "CC0 / MIT (see repo)",
+      "attribution_required": false,
+      "page": "https://github.com/pmndrs/drei-assets",
+      "api": null,
+      "example_url": "https://cdn.jsdelivr.net/gh/pmndrs/drei-assets@master/hdri/potsdamer_platz_1k.hdr",
+      "tags": [
+        "hdri",
+        "react-three-fiber",
+        "drei",
+        "preset"
+      ],
+      "best_for": [
+        "R3F projects using Environment preset"
+      ],
+      "notes": "These are the files behind <Environment preset=\"...\">. Prefer self-hosting the .hdr over a runtime CDN fetch.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://cdn.jsdelivr.net/gh/pmndrs/drei-assets@master/hdri/potsdamer_platz_1k.hdr",
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:51.555515+00:00"
+    },
+    {
+      "id": "threejs-example-textures",
+      "name": "three.js example textures",
+      "category": "texture",
+      "provider": "three.js",
+      "license": "MIT (repo) / per-file",
+      "attribution_required": false,
+      "page": "https://github.com/mrdoob/three.js/tree/dev/examples/textures",
+      "api": null,
+      "example_url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/uv_grid_opengl.jpg",
+      "tags": [
+        "texture",
+        "matcap",
+        "envmap",
+        "uv",
+        "test"
+      ],
+      "best_for": [
+        "debugging UVs",
+        "matcap tests"
+      ],
+      "notes": "Good for debugging, not for shipping a brand surface.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/uv_grid_opengl.jpg",
+          "ok": true,
+          "status": 206
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:52.261270+00:00"
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts CSS2 API",
+      "category": "font",
+      "provider": "Google",
+      "license": "OFL / Apache (per family)",
+      "attribution_required": false,
+      "page": "https://fonts.google.com/",
+      "api": "https://fonts.googleapis.com/css2?family={Family}:wght@{weights}&display=swap",
+      "example_url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+      "tags": [
+        "font",
+        "type",
+        "webfont",
+        "variable"
+      ],
+      "best_for": [
+        "DOM typography",
+        "3D text (load the same woff2 via FontLoader/TextGeometry)"
+      ],
+      "notes": "Self-host the woff2 for production; the CSS2 endpoint is fine for prototypes.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family={Family}:wght@{weights}&display=swap",
+          "ok": false,
+          "status": 400
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:53.950210+00:00"
+    },
+    {
+      "id": "poly-pizza",
+      "name": "Poly Pizza (low-poly CC0/CC-BY models)",
+      "category": "model",
+      "provider": "Poly Pizza",
+      "license": "CC0 / CC-BY per model",
+      "attribution_required": true,
+      "page": "https://poly.pizza/",
+      "api": null,
+      "example_url": null,
+      "tags": [
+        "model",
+        "low-poly",
+        "stylized",
+        "glb"
+      ],
+      "best_for": [
+        "playful / stylized direction",
+        "quick scene population"
+      ],
+      "notes": "No public API: search on site, download GLB, record author + licence in ASSETS.md.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://poly.pizza/",
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:54.016333+00:00"
+    },
+    {
+      "id": "kenney-assets",
+      "name": "Kenney game assets",
+      "category": "model",
+      "provider": "Kenney",
+      "license": "CC0",
+      "attribution_required": false,
+      "page": "https://kenney.nl/assets",
+      "api": null,
+      "example_url": null,
+      "tags": [
+        "model",
+        "kit",
+        "game",
+        "low-poly",
+        "ui"
+      ],
+      "best_for": [
+        "playful product",
+        "game-like interaction"
+      ],
+      "notes": "CC0 kits, consistent art direction. Good for a coherent stylized set instead of one-off primitives.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://kenney.nl/assets",
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:55.025234+00:00"
+    },
+    {
+      "id": "quaternius",
+      "name": "Quaternius models",
+      "category": "model",
+      "provider": "Quaternius",
+      "license": "CC0",
+      "attribution_required": false,
+      "page": "https://quaternius.com/",
+      "api": null,
+      "example_url": null,
+      "tags": [
+        "model",
+        "low-poly",
+        "animated",
+        "character"
+      ],
+      "best_for": [
+        "stylized scenes",
+        "animated characters"
+      ],
+      "notes": "Includes animated rigs; check poly budget before mobile use.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://quaternius.com/",
+          "ok": true,
+          "status": 206
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:55.249080+00:00"
+    },
+    {
+      "id": "sketchfab",
+      "name": "Sketchfab",
+      "category": "model",
+      "provider": "Sketchfab",
+      "license": "Per model (CC0/CC-BY/commercial)",
+      "attribution_required": true,
+      "page": "https://sketchfab.com/",
+      "api": null,
+      "example_url": null,
+      "tags": [
+        "model",
+        "marketplace",
+        "scan",
+        "photogrammetry"
+      ],
+      "best_for": [
+        "finding a specific object",
+        "client's own uploads"
+      ],
+      "notes": "Account required for download; licence differs per model. Never ship a model whose licence you have not read.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://sketchfab.com/",
+          "ok": true,
+          "status": 202
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:55.607823+00:00"
+    },
+    {
+      "id": "opengameart",
+      "name": "OpenGameArt",
+      "category": "model",
+      "provider": "OpenGameArt",
+      "license": "CC0 / CC-BY / GPL per asset",
+      "attribution_required": true,
+      "page": "https://opengameart.org/",
+      "api": null,
+      "example_url": null,
+      "tags": [
+        "model",
+        "texture",
+        "cc0",
+        "community"
+      ],
+      "best_for": [
+        "fallback assets",
+        "textures"
+      ],
+      "notes": "Check licence per asset; many are CC-BY-SA which can affect a commercial site.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://opengameart.org/",
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:57.062474+00:00"
+    },
+    {
+      "id": "coverr",
+      "name": "Coverr free stock video",
+      "category": "video",
+      "provider": "Coverr",
+      "license": "Coverr licence (free commercial use)",
+      "attribution_required": false,
+      "page": "https://coverr.co/",
+      "api": null,
+      "example_url": null,
+      "tags": [
+        "video",
+        "footage",
+        "background",
+        "loop"
+      ],
+      "best_for": [
+        "video-textured surfaces",
+        "fallback hero when no 3D asset exists"
+      ],
+      "notes": "Video is not 3D. Use as a texture/source or as an honest fallback, never as a substitute for the product model.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://coverr.co/",
+          "ok": true,
+          "status": 200
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:57.165368+00:00"
+    },
+    {
+      "id": "picsum",
+      "name": "Lorem Picsum placeholder photos",
+      "category": "image",
+      "provider": "Lorem Picsum",
+      "license": "Unsplash-derived (see site)",
+      "attribution_required": false,
+      "page": "https://picsum.photos/",
+      "api": "https://picsum.photos/{width}/{height}",
+      "example_url": "https://picsum.photos/800/600",
+      "tags": [
+        "image",
+        "placeholder",
+        "prototype"
+      ],
+      "best_for": [
+        "layout prototyping only"
+      ],
+      "notes": "Prototype only. Never present placeholder photography as the finished design.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://picsum.photos/800/600",
+          "ok": true,
+          "status": 206
+        },
+        {
+          "url": "https://picsum.photos/{width}/{height}",
+          "ok": false,
+          "status": 404
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:58.886364+00:00"
+    },
+    {
+      "id": "spline",
+      "name": "Spline (browser 3D authoring)",
+      "category": "tool",
+      "provider": "Spline",
+      "license": "Commercial SaaS (free tier)",
+      "attribution_required": false,
+      "page": "https://spline.design/",
+      "api": null,
+      "example_url": null,
+      "tags": [
+        "tool",
+        "authoring",
+        "gltf",
+        "export",
+        "no-code"
+      ],
+      "best_for": [
+        "client-side editing",
+        "quick scene authoring by a designer"
+      ],
+      "notes": "Exports GLB/GLTF or embeds; prefer the GLB export so the site owns the asset.",
+      "verified": true,
+      "http_status": [
+        {
+          "url": "https://spline.design/",
+          "ok": true,
+          "status": 206
+        }
+      ],
+      "last_checked": "2026-12-28T15:19:59.140198+00:00"
+    }
+  ]
+}

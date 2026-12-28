@@ -1,0 +1,2 @@
+{"id": "canvas-a11y-fallback", "name": "Canvas A11y Fallback", "keywords": ["accessibility", "canvas", "fallback", "aria", "screen reader"], "technique": "Provide real DOM content + aria for anything conveyed only in canvas.", "source": "WCAG"}
+{"id": "keyboard-3d-controls", "name": "Keyboard 3D Controls", "keywords": ["keyboard", "controls", "focus", "accessible", "navigation"], "technique": "Expose keyboard equivalents for drag/orbit; visible focus on 3D UI.", "source": "WCAG"}

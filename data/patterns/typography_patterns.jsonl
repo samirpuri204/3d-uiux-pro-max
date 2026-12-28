@@ -1,0 +1,2 @@
+{"id": "editorial-in-scene", "name": "Editorial Type in Scene", "keywords": ["typography", "editorial", "3d text", "integrated", "kinetic"], "technique": "Large editorial headlines composited with/into the 3D scene for depth.", "note": "Keep real DOM text for a11y; don't bake critical copy into canvas.", "source": "observed"}
+{"id": "kinetic-type", "name": "Kinetic Typography", "keywords": ["kinetic", "animated text", "split", "variable font", "motion type"], "technique": "Animated/variable-font type reacting to scroll or pointer.", "source": "Codrops"}

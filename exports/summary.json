@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-28T15:49:28.141390+00:00",
+  "total": 1179,
+  "by_type": {
+    "website": 641,
+    "community-demo": 341,
+    "experiment": 197
+  },
+  "by_source": {
+    "threejsai": 21,
+    "curated_studios": 29,
+    "threejsresources": 14,
+    "godly": 24,
+    "savedesign": 3,
+    "webmotion3d": 1,
+    "mesh3d": 549,
+    "threejs_community": 341,
+    "mesh3d_experiments": 197
+  },
+  "by_classification": {
+    "video-3d": 3,
+    "real-time-webgl": 25,
+    "unknown": 1151
+  },
+  "by_tier": {
+    "unscored": 1151,
+    "C": 20,
+    "B": 8
+  },
+  "by_status": {
+    "analyzed": 38,
+    "pending": 1141
+  },
+  "analyzed": 38,
+  "avg_score": 69.6,
+  "with_description": 759,
+  "unique_hosts": 1096,
+  "patterns": 62,
+  "resources": 18
+}

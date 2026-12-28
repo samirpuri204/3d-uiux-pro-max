@@ -1,0 +1,3 @@
+{"id": "lazy-scene-init", "name": "Lazy Scene Init", "keywords": ["lazy", "performance", "init", "defer", "intersection"], "technique": "Defer WebGL init until the canvas is in view; pause RAF when offscreen.", "source": "best practice"}
+{"id": "dpr-clamp", "name": "DPR Clamp", "keywords": ["dpr", "pixel ratio", "performance", "resolution", "clamp"], "technique": "Clamp devicePixelRatio (e.g. ≤2) to cap fragment cost on retina/mobile.", "source": "R3F/three best practice"}
+{"id": "asset-budget", "name": "Asset Budget", "keywords": ["assets", "budget", "draco", "ktx2", "compression", "size"], "technique": "Compress GLTF (Draco/meshopt) + KTX2 textures; keep under a kb budget.", "source": "best practice"}

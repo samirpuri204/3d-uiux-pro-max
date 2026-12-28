@@ -6,3 +6,6 @@ data/screenshots/*.webp
 node_modules/
 .pytest_cache/
 upstream/
+data/screenshots/**
+logs/
+dist/*.zip

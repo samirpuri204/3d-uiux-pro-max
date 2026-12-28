@@ -1,0 +1,3 @@
+{"id": "drag-orbit", "name": "Drag to Orbit", "keywords": ["drag", "orbit", "rotate", "inspect", "pointer"], "technique": "Pointer drag orbits the camera/object; inertia on release.", "source": "OrbitControls"}
+{"id": "hover-highlight-3d", "name": "3D Hover Highlight", "keywords": ["hover", "raycast", "highlight", "pick", "pointer"], "technique": "Raycast pointer to highlight/scale hovered objects.", "source": "raycaster pattern"}
+{"id": "cursor-companion", "name": "Cursor Companion", "keywords": ["cursor", "custom", "magnetic", "follow", "companion"], "technique": "Custom cursor element with magnetic pull toward interactive targets.", "source": "creative-dev common"}

@@ -6,6 +6,7 @@ classification, categories, tech stack, DNA, score and tier.
 from __future__ import annotations
 
 import argparse
+import signal
 import sys
 from datetime import datetime, timezone
 
@@ -56,10 +57,22 @@ def analyze_reference(engine, store: ReferenceStore, rec: dict,
     return {"observation": obs_d, "score": score}
 
 
+class _SiteTimeout(Exception):
+    """Raised when one site exceeds its wall-clock budget."""
+
+
+def _alarm(_signum, _frame):
+    raise _SiteTimeout()
+
+
 def run(limit: int | None, only_pending: bool, viewports, reduced_motion,
-        settle_ms: int):
+        settle_ms: int, per_site_timeout: int = 0):
     paths.ensure_dirs()
-    from .teardown import TeardownEngine
+    from .teardown import TeardownEngine, VIEWPORTS
+    if viewports:
+        unknown = [v for v in viewports if v not in VIEWPORTS]
+        if unknown:
+            raise ValueError(f"unknown viewport(s) {unknown}; choose from {list(VIEWPORTS)}")
     engine = TeardownEngine(settle_ms=settle_ms)
     store = ReferenceStore()
     targets = [r for r in store.all()
@@ -68,10 +81,18 @@ def run(limit: int | None, only_pending: bool, viewports, reduced_motion,
         targets = targets[:limit]
     done = 0
     report = {"analyzed": 0, "failed": 0, "started_at": _now()}
+    use_alarm = per_site_timeout and hasattr(signal, "SIGALRM")
     for rec in targets:
         try:
-            result = analyze_reference(engine, store, rec, viewports=viewports,
-                                       reduced_motion=reduced_motion)
+            if use_alarm:
+                signal.signal(signal.SIGALRM, _alarm)
+                signal.setitimer(signal.ITIMER_REAL, per_site_timeout)
+            try:
+                result = analyze_reference(engine, store, rec, viewports=viewports,
+                                           reduced_motion=reduced_motion)
+            finally:
+                if use_alarm:
+                    signal.setitimer(signal.ITIMER_REAL, 0)
             paths.append_jsonl(paths.OBSERVATIONS_FILE, result["observation"])
             paths.append_jsonl(paths.QUALITY_SCORES_FILE, result["score"])
             report["analyzed"] += 1
@@ -96,9 +117,12 @@ def main(argv=None):
     ap.add_argument("--viewports", nargs="*", default=None)
     ap.add_argument("--no-reduced-motion", action="store_true")
     ap.add_argument("--settle-ms", type=int, default=2500)
+    ap.add_argument("--per-site-timeout", type=int, default=0,
+                    help="seconds per site before it is skipped (0 = no limit)")
     args = ap.parse_args(argv)
     report = run(args.limit, only_pending=not args.all, viewports=args.viewports,
-                 reduced_motion=not args.no_reduced_motion, settle_ms=args.settle_ms)
+                 reduced_motion=not args.no_reduced_motion, settle_ms=args.settle_ms,
+                 per_site_timeout=args.per_site_timeout)
     print(f"\nAnalyzed {report['analyzed']} | failed {report['failed']}")
 
 

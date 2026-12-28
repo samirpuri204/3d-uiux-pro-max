@@ -12,12 +12,17 @@ from datetime import datetime, timezone
 
 from . import paths
 from .store import ReferenceStore, now_iso
-from .discovery import mesh3d, threejsai, generic_outbound, curated_studios
+from .discovery import (mesh3d, threejsai, generic_outbound, curated_studios,
+                        mesh3d_experiments, threejs_community)
 
 
 def _run_adapter(name: str, limit, resolve: bool):
     if name == "mesh3d":
         yield from mesh3d.discover(limit=limit, resolve=resolve)
+    elif name == "mesh3d_experiments":
+        yield from mesh3d_experiments.discover(limit=limit, resolve=resolve)
+    elif name == "threejs_community":
+        yield from threejs_community.discover(limit=limit, resolve=resolve)
     elif name == "threejsai":
         yield from threejsai.discover(limit=limit, resolve=resolve)
     elif name == "curated_studios":
@@ -28,8 +33,9 @@ def _run_adapter(name: str, limit, resolve: bool):
         raise ValueError(f"unknown adapter: {name}")
 
 
-ALL_ADAPTERS = ["mesh3d", "threejsai", "threejsresources", "godly",
-                "savedesign", "motion3d", "webmotion3d", "curated_studios"]
+ALL_ADAPTERS = ["mesh3d", "mesh3d_experiments", "threejs_community", "threejsai",
+                "threejsresources", "godly", "savedesign", "motion3d",
+                "webmotion3d", "curated_studios"]
 
 
 def ingest(adapters: list[str], limit_per: int | None, resolve: bool) -> dict:
@@ -52,6 +58,7 @@ def ingest(adapters: list[str], limit_per: int | None, resolve: bool) -> dict:
                     project_creator=d.get("creator"),
                     categories=d.get("categories") or [],
                     listing_url=d.get("listing_url"),
+                    reference_type=d.get("reference_type") or "website",
                 )
                 if status == "added":
                     counts["added"] += 1; report["added"] += 1

@@ -1,0 +1,4 @@
+[mesh3d] {'discovered': 565, 'added': 550, 'duplicate': 14, 'rejected_aggregator': 1, 'rejected_unsafe': 0}
+
+TOTAL references now: 645
+Added 550 | dup 14 | rej-agg 1 | rej-unsafe 0

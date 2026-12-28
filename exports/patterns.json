@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "canvas-a11y-fallback",
+    "name": "Canvas A11y Fallback",
+    "keywords": [
+      "accessibility",
+      "canvas",
+      "fallback",
+      "aria",
+      "screen reader"
+    ],
+    "technique": "Provide real DOM content + aria for anything conveyed only in canvas.",
+    "source": "WCAG",
+    "_file": "accessibility_patterns.jsonl"
+  },
+  {
+    "id": "keyboard-3d-controls",
+    "name": "Keyboard 3D Controls",
+    "keywords": [
+      "keyboard",
+      "controls",
+      "focus",
+      "accessible",
+      "navigation"
+    ],
+    "technique": "Expose keyboard equivalents for drag/orbit; visible focus on 3D UI.",
+    "source": "WCAG",
+    "_file": "accessibility_patterns.jsonl"
+  },
+  {
+    "id": "random-floating-spheres",
+    "name": "Random Floating Spheres",
+    "keywords": [
+      "floating spheres",
+      "random 3d",
+      "meaningless",
+      "decorative"
+    ],
+    "why_bad": "3D objects with no relationship to content read as generic AI filler.",
+    "instead": "Tie every 3D element to a concept, product, or narrative beat.",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "neon-purple-gradient",
+    "name": "Unnecessary Neon/Purple Gradient",
+    "keywords": [
+      "neon",
+      "purple gradient",
+      "ai slop",
+      "glow",
+      "cyberpunk default"
+    ],
+    "why_bad": "Default AI aesthetic; signals lack of art direction.",
+    "instead": "Derive palette from the brand/subject; justify every glow.",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "forced-dark-cinematic",
+    "name": "Forced Dark Cinematic",
+    "keywords": [
+      "dark",
+      "cinematic",
+      "forced",
+      "every project",
+      "default mood"
+    ],
+    "why_bad": "Not every brand is moody; dark-by-default harms many products.",
+    "instead": "Choose mood from audience + content; allow light/editorial directions.",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "generic-centered-hero",
+    "name": "Generic Centered Hero",
+    "keywords": [
+      "centered hero",
+      "two column",
+      "template",
+      "generic",
+      "repetitive"
+    ],
+    "why_bad": "Identical centered headline + subtext + two buttons across unrelated sites.",
+    "instead": "Vary composition; use asymmetry/negative space tied to the concept.",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "3d-on-content-heavy",
+    "name": "3D on Content-Heavy Page",
+    "keywords": [
+      "3d",
+      "content heavy",
+      "docs",
+      "readability",
+      "unnecessary"
+    ],
+    "why_bad": "Heavy 3D on text/docs pages wrecks readability and performance.",
+    "instead": "Reserve 3D for hero/marketing; keep content pages 2D and fast.",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "particles-on-mobile",
+    "name": "Heavy Particles on Mobile",
+    "keywords": [
+      "particles",
+      "mobile",
+      "performance",
+      "battery",
+      "heavy"
+    ],
+    "why_bad": "Drains battery, drops frames, overheats devices.",
+    "instead": "Simplified mobile scene; cut particle counts and DPR.",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "glassmorphism-everywhere",
+    "name": "Glassmorphism Everywhere",
+    "keywords": [
+      "glassmorphism",
+      "blur",
+      "frosted",
+      "overused",
+      "repetitive cards"
+    ],
+    "why_bad": "Blur-on-everything is a tell of templated AI design.",
+    "instead": "Use blur sparingly where depth genuinely helps hierarchy.",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "animation-blocks-reading",
+    "name": "Animation That Blocks Reading",
+    "keywords": [
+      "animation",
+      "blocks",
+      "reading",
+      "scroll hijack",
+      "usability"
+    ],
+    "why_bad": "Scroll-hijack and endless intros stop users from getting content.",
+    "instead": "Motion serves comprehension; keep content reachable and skippable.",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "procedural-primitive-hero",
+    "name": "Primitive-Geometry Hero",
+    "keywords": [
+      "torus knot",
+      "icosahedron",
+      "sphere",
+      "rotating cube",
+      "placeholder geometry",
+      "default primitive"
+    ],
+    "why_bad": "A hero built from default primitives is the most recognisable AI-generated 3D tell. It communicates nothing about the product and reads as an unfinished placeholder.",
+    "instead": "Load the client's GLB/GLTF (or a licensed scan) as the hero object. If no asset exists, stop and ask for one before designing.",
+    "source": "observed across AI-generated WebGL landing pages",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "moving-shape-backdrop",
+    "name": "Moving Shape Backdrop",
+    "keywords": [
+      "moving circle",
+      "animated triangle",
+      "floating blob",
+      "gradient blob",
+      "decorative loop"
+    ],
+    "why_bad": "A looping circle/triangle/blob behind the headline is decoration with no informational role; it is indistinguishable from a template and dates instantly.",
+    "instead": "Motion must carry the narrative: camera travel through a real space, the product turning on its own axis, a scroll-driven assembly.",
+    "source": "observed across AI-generated WebGL landing pages",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "random-particle-cloud",
+    "name": "Random Particle Cloud",
+    "keywords": [
+      "particles",
+      "random points",
+      "starfield",
+      "dust",
+      "points material"
+    ],
+    "why_bad": "Random-position points add no content, cost GPU time on mobile, and look like every WebGL demo since 2014.",
+    "instead": "Use particles only when they mean something (dust in a light beam, data density) and place them from a real source with a mobile budget.",
+    "source": "common in WebGL tutorials",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "default-material-look",
+    "name": "Untextured Default Material",
+    "keywords": [
+      "default material",
+      "grey mesh",
+      "MeshNormalMaterial",
+      "rainbow",
+      "no texture"
+    ],
+    "why_bad": "Untextured primitives with default grey/white or normal material read as 'not finished' and flatten the lighting work.",
+    "instead": "PBR material from a real texture set (ambientCG / Poly Haven) or a baked texture from the client's product; set an HDRI environment.",
+    "source": "common in AI-generated scenes",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "placeholder-lorem-3d",
+    "name": "Placeholder Copy in a 3D Hero",
+    "keywords": [
+      "lorem ipsum",
+      "futuristic",
+      "cutting-edge",
+      "immersive experience",
+      "coming soon"
+    ],
+    "why_bad": "Invented copy hides missing content and forces a generic layout. The headline is part of the composition.",
+    "instead": "Ask for the real headline, offer, proof and CTA. Ship a short real draft the client can edit.",
+    "source": "observed across generated landing pages",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "assetless-brief",
+    "name": "Designing Before the Asset Inventory",
+    "keywords": [
+      "no assets",
+      "start without assets",
+      "placeholder model",
+      "assume model exists"
+    ],
+    "why_bad": "Scene, camera and lighting decisions depend on the real asset's silhouette, scale and material. Designing first guarantees a rebuild.",
+    "instead": "Run the asset intake (images, GLB, HDRI, logo, type, copy) before any scene decision; record it in ASSETS.md.",
+    "source": "production workflow rule",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "object-carousel",
+    "name": "Unrelated 3D Object Carousel",
+    "keywords": [
+      "multiple objects",
+      "carousel of models",
+      "three unrelated objects",
+      "showcase grid of spheres"
+    ],
+    "why_bad": "Several unrelated objects in one scene signal 'demo reel', not a product story.",
+    "instead": "One subject, one spatial argument. Add objects only when they are part of the product system.",
+    "source": "observed across generated scenes",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "hdri-less-pbr",
+    "name": "PBR Without an Environment",
+    "keywords": [
+      "no environment",
+      "black background",
+      "three point light only",
+      "no ibl"
+    ],
+    "why_bad": "Metal and glossy materials render black or plastic without image-based lighting.",
+    "instead": "Set an HDRI environment (Poly Haven CC0) and match the background or use a transparent canvas.",
+    "source": "three.js lighting practice",
+    "_file": "anti_patterns.jsonl"
+  },
+  {
+    "id": "walkthrough-interior",
+    "name": "Interior Walkthrough",
+    "keywords": [
+      "architecture",
+      "interior",
+      "walkthrough",
+      "navigate",
+      "space"
+    ],
+    "technique": "First/third-person navigation through an architectural interior.",
+    "best_for": [
+      "architecture",
+      "real estate"
+    ],
+    "source": "architectural 3D",
+    "_file": "architecture_patterns.jsonl"
+  },
+  {
+    "id": "mouse-parallax-perspective",
+    "name": "Mouse-Parallax Perspective",
+    "keywords": [
+      "perspective",
+      "mouse",
+      "parallax",
+      "subtle",
+      "cursor"
+    ],
+    "technique": "Perspective camera with damped offset following the cursor for depth without nausea.",
+    "note": "Clamp offset and ease; honor reduced-motion.",
+    "source": "observed widely",
+    "_file": "camera_patterns.jsonl"
+  },
+  {
+    "id": "scroll-dolly",
+    "name": "Scroll-Driven Dolly",
+    "keywords": [
+      "scroll",
+      "dolly",
+      "camera",
+      "forward",
+      "zoom",
+      "scrolltrigger"
+    ],
+    "technique": "Camera position mapped to scroll progress (dolly in/out between waypoints).",
+    "note": "Keep DOM reading order complete; provide static fallback.",
+    "source": "GSAP ScrollTrigger pattern",
+    "_file": "camera_patterns.jsonl"
+  },
+  {
+    "id": "slow-orbit",
+    "name": "Slow Product Orbit",
+    "keywords": [
+      "orbit",
+      "slow",
+      "turntable",
+      "product",
+      "rotation"
+    ],
+    "technique": "Automatic slow orbit with optional drag-to-pause for premium products.",
+    "source": "luxury product references",
+    "_file": "camera_patterns.jsonl"
+  },
+  {
+    "id": "fixed-staged",
+    "name": "Fixed Staged Camera",
+    "keywords": [
+      "fixed",
+      "static",
+      "composition",
+      "staged",
+      "readable"
+    ],
+    "technique": "Camera locked per section for composition control and guaranteed readability.",
+    "note": "Best when content comprehension outranks spectacle.",
+    "source": "editorial 3D",
+    "_file": "camera_patterns.jsonl"
+  },
+  {
+    "id": "negative-space-hero",
+    "name": "Negative-Space Hero",
+    "keywords": [
+      "negative space",
+      "composition",
+      "focal",
+      "minimal",
+      "balance"
+    ],
+    "technique": "Single focal object offset in generous negative space; type balances the frame.",
+    "source": "editorial references",
+    "_file": "composition_patterns.jsonl"
+  },
+  {
+    "id": "rule-of-thirds-stage",
+    "name": "Rule-of-Thirds Stage",
+    "keywords": [
+      "rule of thirds",
+      "composition",
+      "staging",
+      "balance"
+    ],
+    "technique": "Stage the hero on a thirds intersection; camera framed for the focal.",
+    "source": "art direction",
+    "_file": "composition_patterns.jsonl"
+  },
+  {
+    "id": "infinite-void",
+    "name": "Infinite Void",
+    "keywords": [
+      "void",
+      "infinite",
+      "dark",
+      "floor",
+      "fog",
+      "horizon"
+    ],
+    "technique": "Object floats in a fog-faded infinite ground plane for focus.",
+    "source": "observed",
+    "_file": "environment_patterns.jsonl"
+  },
+  {
+    "id": "gradient-sky-dome",
+    "name": "Gradient Sky Dome",
+    "keywords": [
+      "sky",
+      "gradient",
+      "dome",
+      "atmosphere",
+      "environment"
+    ],
+    "technique": "Gradient dome / sky shader sets atmosphere and ambient tint.",
+    "source": "observed",
+    "_file": "environment_patterns.jsonl"
+  },
+  {
+    "id": "r3f-hero-starter",
+    "name": "R3F Spatial Hero Starter",
+    "keywords": [
+      "react",
+      "r3f",
+      "drei",
+      "hero",
+      "canvas",
+      "implementation"
+    ],
+    "stack": [
+      "react",
+      "@react-three/fiber",
+      "@react-three/drei"
+    ],
+    "summary": "Canvas with perspective camera, Environment HDRI, OrbitControls (damped), dpr clamp, Suspense GLTF.",
+    "source": "composed from drei docs",
+    "_file": "implementation_examples.jsonl"
+  },
+  {
+    "id": "three-scroll-dolly",
+    "name": "Three.js Scroll Dolly",
+    "keywords": [
+      "three",
+      "gsap",
+      "scrolltrigger",
+      "dolly",
+      "camera",
+      "implementation"
+    ],
+    "stack": [
+      "three",
+      "gsap",
+      "ScrollTrigger"
+    ],
+    "summary": "Map scroll progress to camera.position along a waypoint curve; static fallback under reduced-motion.",
+    "source": "composed from GSAP docs",
+    "_file": "implementation_examples.jsonl"
+  },
+  {
+    "id": "shader-pointer-field",
+    "name": "GLSL Pointer Field",
+    "keywords": [
+      "glsl",
+      "shader",
+      "pointer",
+      "raw-webgl",
+      "ogl",
+      "implementation"
+    ],
+    "stack": [
+      "ogl",
+      "glsl"
+    ],
+    "summary": "Fullscreen quad fragment shader with uMouse/uTime uniforms; simplex noise displacement.",
+    "source": "composed from Codrops tutorials",
+    "_file": "implementation_examples.jsonl"
+  },
+  {
+    "id": "drag-orbit",
+    "name": "Drag to Orbit",
+    "keywords": [
+      "drag",
+      "orbit",
+      "rotate",
+      "inspect",
+      "pointer"
+    ],
+    "technique": "Pointer drag orbits the camera/object; inertia on release.",
+    "source": "OrbitControls",
+    "_file": "interactions.jsonl"
+  },
+  {
+    "id": "hover-highlight-3d",
+    "name": "3D Hover Highlight",
+    "keywords": [
+      "hover",
+      "raycast",
+      "highlight",
+      "pick",
+      "pointer"
+    ],
+    "technique": "Raycast pointer to highlight/scale hovered objects.",
+    "source": "raycaster pattern",
+    "_file": "interactions.jsonl"
+  },
+  {
+    "id": "cursor-companion",
+    "name": "Cursor Companion",
+    "keywords": [
+      "cursor",
+      "custom",
+      "magnetic",
+      "follow",
+      "companion"
+    ],
+    "technique": "Custom cursor element with magnetic pull toward interactive targets.",
+    "source": "creative-dev common",
+    "_file": "interactions.jsonl"
+  },
+  {
+    "id": "hdr-studio",
+    "name": "HDR Studio Lighting",
+    "keywords": [
+      "hdr",
+      "environment",
+      "studio",
+      "reflections",
+      "product"
+    ],
+    "technique": "HDRI environment map drives reflections + soft fill; key rim light on hero.",
+    "best_for": [
+      "product",
+      "chrome/glass materials"
+    ],
+    "source": "standard PBR product setup",
+    "_file": "lighting_patterns.jsonl"
+  },
+  {
+    "id": "low-key-rim",
+    "name": "Low-Key Rim Lighting",
+    "keywords": [
+      "low-key",
+      "rim",
+      "dark",
+      "cinematic",
+      "contrast",
+      "silhouette"
+    ],
+    "technique": "Dark ambient + strong rim light to carve silhouette against negative space.",
+    "best_for": [
+      "cinematic",
+      "automotive"
+    ],
+    "source": "cinematic references",
+    "_file": "lighting_patterns.jsonl"
+  },
+  {
+    "id": "soft-ambient-pastel",
+    "name": "Soft Ambient Pastel",
+    "keywords": [
+      "soft",
+      "ambient",
+      "even",
+      "pastel",
+      "playful",
+      "flat shadows"
+    ],
+    "technique": "High ambient, soft directional, gentle contact shadows for friendly tone.",
+    "best_for": [
+      "playful",
+      "consumer"
+    ],
+    "source": "playful references",
+    "_file": "lighting_patterns.jsonl"
+  },
+  {
+    "id": "glass-refraction",
+    "name": "Refractive Glass",
+    "keywords": [
+      "glass",
+      "refraction",
+      "transmission",
+      "dispersion",
+      "frosted"
+    ],
+    "observed_appearance": "transparent with background distortion and edge highlights",
+    "inferred_params": "MeshPhysicalMaterial transmission/ior (inferred, not measured)",
+    "source": "observed; params inferred",
+    "_file": "materials.jsonl"
+  },
+  {
+    "id": "chrome-metal",
+    "name": "Chrome / Polished Metal",
+    "keywords": [
+      "chrome",
+      "metal",
+      "metallic",
+      "reflective",
+      "mirror"
+    ],
+    "observed_appearance": "mirror-like reflections of environment",
+    "inferred_params": "metalness≈1, low roughness, needs env map (inferred)",
+    "source": "observed; params inferred",
+    "_file": "materials.jsonl"
+  },
+  {
+    "id": "soft-matte",
+    "name": "Soft Matte",
+    "keywords": [
+      "matte",
+      "soft",
+      "diffuse",
+      "clay",
+      "non-reflective"
+    ],
+    "observed_appearance": "even diffuse shading, minimal specular",
+    "inferred_params": "high roughness, low metalness (inferred)",
+    "source": "observed",
+    "_file": "materials.jsonl"
+  },
+  {
+    "id": "liquid-metaball",
+    "name": "Liquid / Metaball",
+    "keywords": [
+      "liquid",
+      "fluid",
+      "metaball",
+      "blob",
+      "gooey",
+      "viscous"
+    ],
+    "observed_appearance": "merging organic surfaces with specular highlights",
+    "inferred_params": "raymarched SDF or marching cubes (inferred)",
+    "source": "shader references",
+    "_file": "materials.jsonl"
+  },
+  {
+    "id": "scroll-scrub-timeline",
+    "name": "Scroll-Scrubbed Timeline",
+    "keywords": [
+      "scroll",
+      "scrub",
+      "timeline",
+      "gsap",
+      "scrolltrigger",
+      "pin"
+    ],
+    "technique": "GSAP timeline scrubbed by scroll; pin sections during the sequence.",
+    "note": "Provide reduced-motion static states.",
+    "source": "GSAP pattern",
+    "_file": "motion_patterns.jsonl"
+  },
+  {
+    "id": "entrance-stagger",
+    "name": "Entrance Stagger",
+    "keywords": [
+      "entrance",
+      "stagger",
+      "reveal",
+      "fade",
+      "intro"
+    ],
+    "technique": "Staggered reveal of elements/objects on load or in-view.",
+    "source": "common",
+    "_file": "motion_patterns.jsonl"
+  },
+  {
+    "id": "pointer-reactive-field",
+    "name": "Pointer-Reactive Field",
+    "keywords": [
+      "pointer",
+      "cursor",
+      "reactive",
+      "particles",
+      "ripple",
+      "interactive"
+    ],
+    "technique": "Particle/shader field reacts to pointer position/velocity.",
+    "source": "shader references",
+    "_file": "motion_patterns.jsonl"
+  },
+  {
+    "id": "lazy-scene-init",
+    "name": "Lazy Scene Init",
+    "keywords": [
+      "lazy",
+      "performance",
+      "init",
+      "defer",
+      "intersection"
+    ],
+    "technique": "Defer WebGL init until the canvas is in view; pause RAF when offscreen.",
+    "source": "best practice",
+    "_file": "performance_patterns.jsonl"
+  },
+  {
+    "id": "dpr-clamp",
+    "name": "DPR Clamp",
+    "keywords": [
+      "dpr",
+      "pixel ratio",
+      "performance",
+      "resolution",
+      "clamp"
+    ],
+    "technique": "Clamp devicePixelRatio (e.g. ≤2) to cap fragment cost on retina/mobile.",
+    "source": "R3F/three best practice",
+    "_file": "performance_patterns.jsonl"
+  },
+  {
+    "id": "asset-budget",
+    "name": "Asset Budget",
+    "keywords": [
+      "assets",
+      "budget",
+      "draco",
+      "ktx2",
+      "compression",
+      "size"
+    ],
+    "technique": "Compress GLTF (Draco/meshopt) + KTX2 textures; keep under a kb budget.",
+    "source": "best practice",
+    "_file": "performance_patterns.jsonl"
+  },
+  {
+    "id": "mobile-simplified-scene",
+    "name": "Mobile Simplified Scene",
+    "keywords": [
+      "mobile",
+      "responsive",
+      "simplified",
+      "fallback",
+      "performance"
+    ],
+    "technique": "Reduce particle counts/resolution and swap to a lighter scene on mobile.",
+    "note": "Dedicated mobile scene beats scaling a heavy desktop scene.",
+    "source": "best practice",
+    "_file": "responsive_patterns.jsonl"
+  },
+  {
+    "id": "reduced-motion-static",
+    "name": "Reduced-Motion Static",
+    "keywords": [
+      "reduced motion",
+      "accessibility",
+      "static",
+      "fallback"
+    ],
+    "technique": "Render each scene in its final readable state under prefers-reduced-motion.",
+    "source": "WCAG / UI/UX Pro Max rules",
+    "_file": "responsive_patterns.jsonl"
+  },
+  {
+    "id": "spatial-hero",
+    "name": "Interactive Spatial Hero",
+    "keywords": [
+      "hero",
+      "spatial",
+      "interactive",
+      "landing",
+      "first-view"
+    ],
+    "technique": "A single interactive 3D scene fills the first viewport; content reveals on scroll.",
+    "best_for": [
+      "portfolios",
+      "brand launches"
+    ],
+    "source": "observed",
+    "_file": "scene_patterns.jsonl"
+  },
+  {
+    "id": "object-inspection",
+    "name": "Hero Object Inspection",
+    "keywords": [
+      "product",
+      "orbit",
+      "inspect",
+      "rotate",
+      "single object"
+    ],
+    "technique": "One hero object centered, orbit/drag to inspect, sections annotate features.",
+    "best_for": [
+      "product showcase",
+      "configurator"
+    ],
+    "source": "observed",
+    "_file": "scene_patterns.jsonl"
+  },
+  {
+    "id": "scene-per-chapter",
+    "name": "Scene-per-Chapter Narrative",
+    "keywords": [
+      "scroll",
+      "chapter",
+      "narrative",
+      "scene transition",
+      "storytelling"
+    ],
+    "technique": "Each scroll chapter swaps/morphs the scene; camera moves between staged setups.",
+    "best_for": [
+      "scroll storytelling",
+      "campaigns"
+    ],
+    "source": "observed",
+    "_file": "scene_patterns.jsonl"
+  },
+  {
+    "id": "explorable-world",
+    "name": "Explorable World",
+    "keywords": [
+      "world",
+      "explore",
+      "navigate",
+      "map",
+      "spatial navigation",
+      "wander"
+    ],
+    "technique": "A navigable environment the user moves through (WASD/drag/teleport nodes).",
+    "best_for": [
+      "spatial navigation",
+      "experiential brand"
+    ],
+    "source": "Bruno Simon portfolio",
+    "_file": "scene_patterns.jsonl"
+  },
+  {
+    "id": "smooth-scroll-lenis",
+    "name": "Smooth Scroll (Lenis)",
+    "keywords": [
+      "smooth",
+      "scroll",
+      "lenis",
+      "inertia",
+      "momentum"
+    ],
+    "technique": "Lenis-driven inertial scroll synced with RAF render loop.",
+    "note": "Keep native scroll accessible; respect reduced-motion.",
+    "source": "Studio Freight Lenis",
+    "_file": "scroll_patterns.jsonl"
+  },
+  {
+    "id": "pinned-sections",
+    "name": "Pinned Sections",
+    "keywords": [
+      "pin",
+      "sticky",
+      "scroll",
+      "section",
+      "sequence"
+    ],
+    "technique": "Pin a section while an animation/scene advances, then release.",
+    "source": "ScrollTrigger",
+    "_file": "scroll_patterns.jsonl"
+  },
+  {
+    "id": "fbm-noise-field",
+    "name": "FBM Noise Field",
+    "keywords": [
+      "fbm",
+      "noise",
+      "shader",
+      "glsl",
+      "generative",
+      "background"
+    ],
+    "technique": "Fractal Brownian motion noise drives a flowing color field.",
+    "source": "Codrops / book of shaders",
+    "_file": "shader_patterns.jsonl"
+  },
+  {
+    "id": "editorial-in-scene",
+    "name": "Editorial Type in Scene",
+    "keywords": [
+      "typography",
+      "editorial",
+      "3d text",
+      "integrated",
+      "kinetic"
+    ],
+    "technique": "Large editorial headlines composited with/into the 3D scene for depth.",
+    "note": "Keep real DOM text for a11y; don't bake critical copy into canvas.",
+    "source": "observed",
+    "_file": "typography_patterns.jsonl"
+  },
+  {
+    "id": "kinetic-type",
+    "name": "Kinetic Typography",
+    "keywords": [
+      "kinetic",
+      "animated text",
+      "split",
+      "variable font",
+      "motion type"
+    ],
+    "technique": "Animated/variable-font type reacting to scroll or pointer.",
+    "source": "Codrops",
+    "_file": "typography_patterns.jsonl"
+  },
+  {
+    "id": "cinematic-dark-atmosphere",
+    "name": "Cinematic Dark Atmosphere",
+    "keywords": [
+      "cinematic",
+      "dark",
+      "atmospheric",
+      "moody",
+      "volumetric",
+      "depth of field"
+    ],
+    "summary": "Low-key lighting, deep contrast, volumetric fog and shallow depth of field for a filmic hero scene.",
+    "best_for": [
+      "brand launches",
+      "automotive",
+      "film/entertainment",
+      "immersive portfolios"
+    ],
+    "avoid_when": [
+      "content-heavy docs",
+      "accessibility-first dashboards",
+      "bright playful brands"
+    ],
+    "source": "common in Active Theory / Lusion case studies",
+    "_file": "visual_styles.jsonl"
+  },
+  {
+    "id": "minimal-editorial-3d",
+    "name": "Minimal Editorial 3D",
+    "keywords": [
+      "minimal",
+      "editorial",
+      "typographic",
+      "light",
+      "whitespace",
+      "restrained"
+    ],
+    "summary": "A restrained light canvas where a single 3D object anchors strong editorial typography.",
+    "best_for": [
+      "studio portfolios",
+      "typography-led sites",
+      "luxury minimal brands"
+    ],
+    "avoid_when": [
+      "needs dense data",
+      "spectacle-driven campaigns"
+    ],
+    "source": "14islands / Studio Freight editorial direction",
+    "_file": "visual_styles.jsonl"
+  },
+  {
+    "id": "playful-soft-3d",
+    "name": "Playful Soft 3D",
+    "keywords": [
+      "playful",
+      "soft",
+      "rounded",
+      "pastel",
+      "bouncy",
+      "claymorphism",
+      "toy"
+    ],
+    "summary": "Rounded soft-shaded geometry with bouncy physics and pastel palettes.",
+    "best_for": [
+      "consumer apps",
+      "education",
+      "fintech onboarding",
+      "mascot brands"
+    ],
+    "avoid_when": [
+      "serious enterprise",
+      "luxury",
+      "editorial seriousness"
+    ],
+    "source": "Bonhomme / playful R3F experiences",
+    "_file": "visual_styles.jsonl"
+  },
+  {
+    "id": "luxury-product-3d",
+    "name": "Luxury Product 3D",
+    "keywords": [
+      "luxury",
+      "product",
+      "premium",
+      "chrome",
+      "glass",
+      "slow",
+      "elegant"
+    ],
+    "summary": "Slow orbit around a hero product with chrome/glass materials and controlled rim light.",
+    "best_for": [
+      "watches",
+      "cosmetics",
+      "automotive",
+      "premium devices"
+    ],
+    "avoid_when": [
+      "budget products",
+      "information-dense pages"
+    ],
+    "source": "observed across product-showcase references",
+    "_file": "visual_styles.jsonl"
+  },
+  {
+    "id": "generative-shader-art",
+    "name": "Generative Shader Art",
+    "keywords": [
+      "generative",
+      "shader",
+      "glsl",
+      "noise",
+      "fluid",
+      "particles",
+      "abstract"
+    ],
+    "summary": "Full-viewport GLSL field (noise/fluid/particles) reacting to pointer, as living background.",
+    "best_for": [
+      "art microsites",
+      "event brands",
+      "music",
+      "creative labs"
+    ],
+    "avoid_when": [
+      "mobile-first low-power",
+      "readability-critical content"
+    ],
+    "source": "Codrops shader tutorials / creative-dev showcases",
+    "_file": "visual_styles.jsonl"
+  }
+]

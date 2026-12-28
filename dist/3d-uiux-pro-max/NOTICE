@@ -1,0 +1,10 @@
+3D UI/UX Pro Max
+Copyright (c) 2026
+
+This package vendors UI/UX Pro Max (MIT) under skill_base/ui-ux-pro-max in the
+source repository for its BM25 engine and non-3D design data. The MIT licence and
+copyright notice of that project are preserved in LICENSE.
+
+Reference data in scripts/data/websites/references.jsonl is metadata (URL, title,
+description, classification) about publicly available websites, collected from
+public galleries with attribution. No third-party code or imagery is redistributed.

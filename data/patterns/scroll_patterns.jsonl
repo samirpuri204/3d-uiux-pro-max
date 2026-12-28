@@ -1,0 +1,2 @@
+{"id": "smooth-scroll-lenis", "name": "Smooth Scroll (Lenis)", "keywords": ["smooth", "scroll", "lenis", "inertia", "momentum"], "technique": "Lenis-driven inertial scroll synced with RAF render loop.", "note": "Keep native scroll accessible; respect reduced-motion.", "source": "Studio Freight Lenis"}
+{"id": "pinned-sections", "name": "Pinned Sections", "keywords": ["pin", "sticky", "scroll", "section", "sequence"], "technique": "Pin a section while an animation/scene advances, then release.", "source": "ScrollTrigger"}

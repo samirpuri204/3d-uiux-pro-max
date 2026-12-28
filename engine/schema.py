@@ -29,6 +29,10 @@ STATUS_VALUES = {"pending", "verified", "analyzed", "curated", "rejected", "dead
 
 QUALITY_TIERS = {"S", "A", "B", "C", None}
 
+# What kind of thing the reference is. Kept separate from quality: an
+# experiment can be brilliant, but it is not a commercial website.
+REFERENCE_TYPES = {"website", "experiment", "community-demo", "studio"}
+
 CATEGORIES = {
     "interactive-webgl", "threejs", "immersive-portfolio",
     "scroll-3d-storytelling", "3d-product-showcase", "product-configurator",
@@ -49,6 +53,7 @@ def new_reference(title: Optional[str], url: str, source_gallery: str,
         "canonical_key": norm.canonical,
         "host": norm.host,
         "source_gallery": source_gallery,
+        "reference_type": "website",
         "project_creator": None,
         "categories": [],
         "visual_styles": [],
@@ -101,6 +106,8 @@ def validate_reference(rec: dict) -> list[str]:
     score = rec.get("quality_score", 0)
     if not isinstance(score, (int, float)) or not (0 <= score <= 100):
         errors.append(f"quality_score out of range: {score}")
+    if rec.get("reference_type", "website") not in REFERENCE_TYPES:
+        errors.append(f"bad reference_type: {rec.get('reference_type')}")
     for lst in ("categories", "visual_styles", "technical_stack"):
         if not isinstance(rec.get(lst, []), list):
             errors.append(f"{lst} must be a list")

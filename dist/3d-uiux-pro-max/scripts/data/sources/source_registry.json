@@ -1,0 +1,55 @@
+{
+  "sources": {
+    "threejsai": {
+      "last_run": "2026-12-28T14:17:58.338762+00:00",
+      "last_added": 24,
+      "cumulative_discovered": 73
+    },
+    "curated_studios": {
+      "last_run": "2026-12-28T14:17:58.338762+00:00",
+      "last_added": 29,
+      "cumulative_discovered": 30
+    },
+    "threejsresources": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 14,
+      "cumulative_discovered": 18
+    },
+    "godly": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 24,
+      "cumulative_discovered": 25
+    },
+    "savedesign": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 3,
+      "cumulative_discovered": 4
+    },
+    "motion3d": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 0,
+      "cumulative_discovered": 3
+    },
+    "webmotion3d": {
+      "last_run": "2026-12-28T14:18:12.734621+00:00",
+      "last_added": 1,
+      "cumulative_discovered": 22
+    },
+    "mesh3d": {
+      "last_run": "2026-12-28T14:56:51.224831+00:00",
+      "last_added": 550,
+      "cumulative_discovered": 565
+    },
+    "threejs_community": {
+      "last_run": "2026-12-28T15:17:21.567424+00:00",
+      "last_added": 341,
+      "cumulative_discovered": 380
+    },
+    "mesh3d_experiments": {
+      "last_run": "2026-12-28T15:22:13.874895+00:00",
+      "last_added": 197,
+      "cumulative_discovered": 201
+    }
+  },
+  "updated_at": "2026-12-28T15:22:13.874895+00:00"
+}

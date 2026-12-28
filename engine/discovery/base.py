@@ -15,6 +15,7 @@ class DiscoveryResult:
     description: str | None = None
     listing_url: str | None = None
     categories: list = field(default_factory=list)
+    reference_type: str = "website"
 
     def to_ingest(self) -> dict:
         return {
@@ -25,6 +26,7 @@ class DiscoveryResult:
             "description": self.description,
             "listing_url": self.listing_url,
             "categories": self.categories,
+            "reference_type": self.reference_type,
         }
 
 

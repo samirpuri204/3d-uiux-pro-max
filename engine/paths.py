@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 ENGINE_DIR = Path(__file__).resolve().parent
@@ -25,6 +26,16 @@ OBSERVATIONS_FILE = WEBSITES_DIR / "observations.jsonl"
 QUALITY_SCORES_FILE = WEBSITES_DIR / "quality_scores.jsonl"
 SOURCE_REGISTRY_FILE = SOURCES_DIR / "source_registry.json"
 IMPORT_HISTORY_FILE = SOURCES_DIR / "import_history.jsonl"
+
+
+def output_root() -> Path:
+    """Where generated output (design-system/, exports/, dashboard/) goes.
+
+    Defaults to the current working directory so the skill writes into the
+    user's project, not into its own install folder. Override with 3DPM_OUT.
+    """
+    env = os.environ.get("3DPM_OUT")
+    return Path(env) if env else Path.cwd()
 
 
 def ensure_dirs() -> None:

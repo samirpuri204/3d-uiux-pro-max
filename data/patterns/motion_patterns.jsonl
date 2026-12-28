@@ -1,0 +1,3 @@
+{"id": "scroll-scrub-timeline", "name": "Scroll-Scrubbed Timeline", "keywords": ["scroll", "scrub", "timeline", "gsap", "scrolltrigger", "pin"], "technique": "GSAP timeline scrubbed by scroll; pin sections during the sequence.", "note": "Provide reduced-motion static states.", "source": "GSAP pattern"}
+{"id": "entrance-stagger", "name": "Entrance Stagger", "keywords": ["entrance", "stagger", "reveal", "fade", "intro"], "technique": "Staggered reveal of elements/objects on load or in-view.", "source": "common"}
+{"id": "pointer-reactive-field", "name": "Pointer-Reactive Field", "keywords": ["pointer", "cursor", "reactive", "particles", "ripple", "interactive"], "technique": "Particle/shader field reacts to pointer position/velocity.", "source": "shader references"}
