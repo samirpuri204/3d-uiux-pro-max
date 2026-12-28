@@ -241,6 +241,9 @@ def cmd_export(args) -> int:
 def cmd_dashboard(args) -> int:
     from .dashboard import build
     print(build(args.out))
+    if getattr(args, "serve", False):
+        from .dashboard_server import serve
+        serve(port=args.port)
     return 0
 
 
@@ -267,7 +270,8 @@ def cmd_analyze(args) -> int:
     from .analyze import run
     report = run(args.limit, only_pending=not args.all, viewports=args.viewports,
                  reduced_motion=not args.no_reduced_motion, settle_ms=args.settle_ms,
-                 per_site_timeout=args.per_site_timeout, ref_ids=args.ids or None)
+                 per_site_timeout=args.per_site_timeout, ref_ids=args.ids or None,
+                 explore_scroll=not getattr(args, "no_explore", False))
     _print_json(report)
     return 0
 
@@ -330,6 +334,58 @@ def cmd_queue(args) -> int:
         _print_json({"recovered": reclaimed, "claimed": len(claimed), "ok": ok,
                      "failed": failed, "results": results, "queue": q.stats()})
         return 0 if failed == 0 else 1
+    return 1
+
+
+def cmd_validate(args) -> int:
+    from .validate import ValidateConfig, validate, write_report
+    try:
+        rep = validate(args.url, args.dir, ValidateConfig(settle_ms=args.settle_ms))
+    except Exception as exc:
+        print(f"validate failed: {exc}")
+        return 1
+    if args.save:
+        print(write_report(rep))
+    if args.json:
+        _print_json(rep)
+        return 0 if rep["verdict"] == "pass" else 1
+    print(f"{rep['target']}  score={rep['score']}  verdict={rep['verdict']}")
+    for c in rep["checks"]:
+        mark = {"pass": "ok  ", "warn": "warn", "fail": "FAIL"}[c["status"]]
+        print(f"  [{mark}] {c['id']:<24} {c['detail']}")
+    if rep["improvements"]:
+        print("Improvements:")
+        for i in rep["improvements"]:
+            print(f"  - {i}")
+    return 0 if rep["verdict"] == "pass" else 1
+
+
+def cmd_loop(args) -> int:
+    import subprocess
+    import sys as _sys
+    from .validate import ValidateConfig, validate, write_report
+    best = None
+    for i in range(1, args.iterations + 1):
+        if args.build_cmd:
+            r = subprocess.run(args.build_cmd, shell=True, capture_output=True, text=True)
+            if r.returncode != 0:
+                print(f"[{i}] build failed: {r.stderr[-300:]}")
+                return 1
+        rep = validate(args.url, args.dir, ValidateConfig(settle_ms=args.settle_ms))
+        rep["iteration"] = i
+        write_report(rep, args.out)
+        print(f"[{i}] score={rep['score']} verdict={rep['verdict']} "
+              f"issues={len(rep['improvements'])}")
+        if best is not None and rep["score"] <= best:
+            print("no improvement vs previous iteration; stopping")
+            return 0 if rep["verdict"] == "pass" else 1
+        best = rep["score"]
+        if rep["verdict"] == "pass":
+            return 0
+        if not args.build_cmd:
+            print("no --build-cmd given: the loop can measure but cannot change the build, "
+                  "so it stops after one pass")
+            return 1
     return 1
 
 
@@ -453,8 +509,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", default=None)
     p.set_defaults(func=cmd_export)
 
-    p = sub.add_parser("dashboard", help="static HTML dashboard")
+    p = sub.add_parser("dashboard", help="static HTML dashboard (or --serve for live controls)")
     p.add_argument("--out", default=None)
+    p.add_argument("--serve", action="store_true")
+    p.add_argument("--port", type=int, default=8765)
     p.set_defaults(func=cmd_dashboard)
 
     p = sub.add_parser("stats", help="counts")
@@ -474,7 +532,25 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--settle-ms", type=int, default=2500)
     p.add_argument("--per-site-timeout", type=int, default=0)
     p.add_argument("--ids", nargs="*", default=None, help="only these reference ids")
+    p.add_argument("--no-explore", action="store_true")
     p.set_defaults(func=cmd_analyze)
+
+    p = sub.add_parser("validate", help="deterministic checks on a built site")
+    p.add_argument("--url", default=None)
+    p.add_argument("--dir", default=None)
+    p.add_argument("--settle-ms", type=int, default=1500)
+    p.add_argument("--save", action="store_true")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_validate)
+
+    p = sub.add_parser("loop", help="build -> validate, repeated until pass/limit")
+    p.add_argument("--url", default=None)
+    p.add_argument("--dir", default=None)
+    p.add_argument("--build-cmd", default=None)
+    p.add_argument("--iterations", type=int, default=3)
+    p.add_argument("--settle-ms", type=int, default=1500)
+    p.add_argument("--out", default=None)
+    p.set_defaults(func=cmd_loop)
 
     p = sub.add_parser("cluster", help="derive evidence-backed pattern clusters")
     p.add_argument("--min-support", type=int, default=3)

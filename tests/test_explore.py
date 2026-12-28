@@ -80,3 +80,36 @@ def test_explore_respects_screenshot_limit(fixture_server, tmp_path, monkeypatch
 def test_explore_refuses_blocked_url(tmp_path):
     with pytest.raises(ValueError):
         explore("http://169.254.169.254/", out_dir=tmp_path)
+
+
+def test_classify_motion_labels():
+    from engine.explore import classify_motion
+    fake = {"structures": {"sticky": 2, "fixed": 1, "canvas_present": True, "lenis": True},
+            "states": [{"scroll_y": 0, "changed": False, "sha": "a"},
+                       {"scroll_y": 400, "changed": True, "sha": "b"},
+                       {"scroll_y": 800, "changed": True, "sha": "c"}],
+            "interactions": [{"type": "drag", "target": "canvas", "sha": "d"}]}
+    m = classify_motion(fake)
+    names = {l["label"]: l["confidence"] for l in m["labels"]}
+    assert names["pinned-scroll-sections"] == "confirmed"
+    assert names["scroll-scrubbed-canvas"] == "probable"
+    assert names["pointer-responsive-canvas"] == "probable"
+    assert m["change_ratio"] == 1.0
+    assert "no camera coordinates" in m["note"]
+
+
+def test_classify_motion_is_empty_without_signals():
+    from engine.explore import classify_motion
+    m = classify_motion({"structures": {"canvas_present": False},
+                         "states": [{"scroll_y": 0, "changed": False, "sha": "a"}],
+                         "interactions": []})
+    assert m["labels"] == [] and m["frame_changes"] == "0/0"
+
+
+def test_compact_drops_screenshot_bytes():
+    from engine.explore import compact
+    c = compact({"doc_height": 900, "states": [{"scroll_y": 0, "changed": False,
+                                                "sha": "x", "screenshot": "/tmp/a.png"}],
+                 "interactions": [], "structures": {}, "errors": []})
+    assert "sha" not in c["states"][0]
+    assert set(c) >= {"doc_height", "states", "motion"}

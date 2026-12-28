@@ -117,11 +117,12 @@ None destructive. Additive only:
 ## G. Test results
 
 ```
-$ .venv/bin/python -m pytest -q
-164 passed
-```
+$ .venv/bin/python -m pytest
+176 passed in 11.92s
 
-(Updated after the second pass: +6 explore, +5 cluster, +4 rankings, +2 slop.)
+$ 3DPM_LIVE=1 .venv/bin/python -m pytest tests_live
+4 passed
+```
 
 Baseline was 87 passed. New tests: 28 (P0), 8 (gate), 15 (queue) — 51 added,
 0 skipped, 0 weakened assertions. Two existing assertions were updated to the
@@ -190,14 +191,16 @@ four jobs (`{"done": 4}`).
 These were in the brief's P1–P3 lists and are **not** implemented; nothing here
 should be read as complete:
 
-1. **Camera/object movement analysis** (PART 3D) — the explorer captures states
-   and structure, but does not classify orbit/pan/dolly or measure camera motion.
-   Teardown itself still takes one static screenshot per viewport; `analyze` does
-   not yet call the explorer, so reference records have no scroll field.
-2. **Visual feedback loop** (PART 10) — no generate → screenshot → evaluate →
-   iterate pipeline.
+1. **Camera/object movement analysis** (PART 3D) — labels are coarse: no
+   orbit/pan/dolly classification, no motion measurement between frames. Scroll-
+   hijacking sites yield no document scroll states.
+2. **Multimodal evaluation** (PART 10) — the loop measures deterministic
+   properties; nothing judges visual quality, and `loop` cannot author fixes.
 3. **Anti-slop semantic assessment** — combination + context rules exist, but no
    screenshot evidence and no layout/structure analysis.
+4. **Reference backlog** — 1,137 pending; the explorer runs only on newly
+   analysed records, the existing 42 were analysed before it existed (only the
+   one verification record has scroll data).
 4. **Quality dimensions** (PART 9) — the scoring dimensions themselves are
    unchanged; only board membership, ordering and category boards were added.
 6. **Dashboard** (PART 13) — payload now uses canonical stats, but no queue

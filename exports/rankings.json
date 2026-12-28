@@ -1,8 +1,20 @@
 {
-  "generated_at": "2026-12-28T16:24:53.522981+00:00",
-  "scored_pool": 42,
+  "generated_at": "2026-12-28T16:30:18.486710+00:00",
+  "scored_pool": 43,
   "NOTE": "only inspected and scored references appear; unscored records are excluded",
   "overall": [
+    {
+      "id": "673dd8ee1e9f2ab0",
+      "host": "threejs-journey.com",
+      "url": "https://threejs-journey.com/",
+      "score": 79.0,
+      "tier": "B",
+      "classification": "real-time-webgl",
+      "categories": [
+        "experimental"
+      ],
+      "reference_type": "website"
+    },
     {
       "id": "cc9974dc3218b874",
       "host": "www.hellomonday.com",
@@ -243,22 +255,22 @@
         "interactive-webgl"
       ],
       "reference_type": "website"
-    },
-    {
-      "id": "855a98dfc30f40b3",
-      "host": "one-drawing.pages.dev",
-      "url": "https://one-drawing.pages.dev/",
-      "score": 72.0,
-      "tier": "C",
-      "classification": "real-time-webgl",
-      "categories": [
-        "interactive-webgl"
-      ],
-      "reference_type": "website"
     }
   ],
   "by_category": {
     "experimental": [
+      {
+        "id": "673dd8ee1e9f2ab0",
+        "host": "threejs-journey.com",
+        "url": "https://threejs-journey.com/",
+        "score": 79.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
       {
         "id": "cc9974dc3218b874",
         "host": "www.hellomonday.com",
@@ -997,6 +1009,18 @@
   "by_classification": {
     "real-time-webgl": [
       {
+        "id": "673dd8ee1e9f2ab0",
+        "host": "threejs-journey.com",
+        "url": "https://threejs-journey.com/",
+        "score": 79.0,
+        "tier": "B",
+        "classification": "real-time-webgl",
+        "categories": [
+          "experimental"
+        ],
+        "reference_type": "website"
+      },
+      {
         "id": "cc9974dc3218b874",
         "host": "www.hellomonday.com",
         "url": "https://www.hellomonday.com/",
@@ -1229,18 +1253,6 @@
         "id": "720df7332ed33ff6",
         "host": "tordam.pages.dev",
         "url": "https://tordam.pages.dev/bu7cxgtbff4g",
-        "score": 72.0,
-        "tier": "C",
-        "classification": "real-time-webgl",
-        "categories": [
-          "interactive-webgl"
-        ],
-        "reference_type": "website"
-      },
-      {
-        "id": "855a98dfc30f40b3",
-        "host": "one-drawing.pages.dev",
-        "url": "https://one-drawing.pages.dev/",
         "score": 72.0,
         "tier": "C",
         "classification": "real-time-webgl",

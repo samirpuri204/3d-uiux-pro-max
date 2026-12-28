@@ -1,0 +1,61 @@
+{
+ "url": "https://threejs-journey.com/",
+ "started_at": "2026-12-28T16:26:40.665152+00:00",
+ "viewport": [
+  1440,
+  900
+ ],
+ "doc_height": 900,
+ "structures": {
+  "sticky": 0,
+  "fixed": 0,
+  "canvases": 0,
+  "scroll_snap": 0,
+  "lenis": false,
+  "scroll_trigger": false,
+  "gsap": false,
+  "section_count": 0,
+  "canvas_present": false
+ },
+ "states": [
+  {
+   "index": 0,
+   "scroll_y": 0,
+   "screenshot": "/Users/samir/Downloads/3d-uiux-pro-max/data/screenshots/bea50c210dbe/explore-00.png",
+   "sha": "a46d1b0df4c2",
+   "changed": false
+  }
+ ],
+ "interactions": [
+  {
+   "type": "hover",
+   "target": "a",
+   "class": "",
+   "x": 732.4140625,
+   "y": 280.296875,
+   "screenshot": "/Users/samir/Downloads/3d-uiux-pro-max/data/screenshots/bea50c210dbe/hover-00.png",
+   "sha": "a46d1b0df4c2"
+  }
+ ],
+ "blocked_requests": [],
+ "errors": [],
+ "stopped_early": null,
+ "elapsed_s": 2.75,
+ "limits": {
+  "viewport": [
+   1440,
+   900
+  ],
+  "nav_timeout_ms": 20000,
+  "max_scroll_steps": 4,
+  "settle_ms": 400,
+  "max_screenshots": 5,
+  "max_interactions": 3,
+  "max_seconds": 25.0,
+  "hover_probe": true,
+  "drag_probe": true
+ },
+ "observations": [
+  "0 of 0 scroll steps changed the captured frame"
+ ]
+}

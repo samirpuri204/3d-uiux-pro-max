@@ -110,6 +110,15 @@ _TEMPLATE = r"""<!doctype html>
     </section>
   </div>
 
+  <section id="queue-section">
+    <h2>Analysis queue <span class="muted" id="qsum"></span></h2>
+    <div class="muted" id="qnote" style="font-size:12px;margin-bottom:8px"></div>
+    <div class="scroll" style="max-height:260px"><table>
+      <thead><tr><th>Job</th><th>Reference</th><th>State</th><th>Tries</th><th>Error</th><th></th></tr></thead>
+      <tbody id="qrows"></tbody>
+    </table></div>
+  </section>
+
   <section>
     <h2>Pattern library <span class="muted">__N_PAT__ records</span></h2>
     <div id="patterns"></div>
@@ -222,6 +231,48 @@ function patterns(){
   bars('patterns', by);
 }
 
+let QUEUE = {queue: DATA.queue, jobs: DATA.queue_jobs || []};
+function drawQueue(){
+  const body = document.getElementById('qrows'); if(!body) return;
+  body.innerHTML='';
+  const st = QUEUE.queue || {};
+  document.getElementById('qsum').textContent = '· ' + (st.total||0) + ' jobs, ' + (st.due_now||0) + ' due';
+  (QUEUE.jobs||[]).forEach(j => {
+    const tr = el('tr');
+    tr.appendChild(el('td','', '<code>'+j.job_id+'</code>'));
+    tr.appendChild(el('td','', '<code>'+j.ref_id+'</code>'));
+    tr.appendChild(el('td','', '<span class="tag">'+j.state+'</span>'));
+    tr.appendChild(el('td','', String(j.attempts||0)));
+    tr.appendChild(el('td','desc', (j.last_error||'').slice(0,80)));
+    const td = el('td');
+    ['retry','skip'].forEach(a => {
+      const b = el('button','', a); b.style.cssText='margin-right:6px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer';
+      b.onclick = () => act(a, j.job_id); td.appendChild(b);
+    });
+    tr.appendChild(td); body.appendChild(tr);
+  });
+  if (!(QUEUE.jobs||[]).length) body.appendChild(el('tr','', '<td colspan="6" class="desc">No jobs yet. Enqueue with <code>3dpm queue enqueue</code>.</td>'));
+}
+async function act(action, jobId){
+  try {
+    const r = await fetch('/api/queue/'+action, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({job_id: jobId})});
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    await refreshQueue();
+  } catch(e) {
+    document.getElementById('qnote').textContent = 'Action failed (' + e.message + '). Queue actions need `3dpm dashboard --serve`.';
+  }
+}
+async function refreshQueue(){
+  const r = await fetch('/api/status'); if(!r.ok) throw new Error('HTTP '+r.status);
+  const d = await r.json(); QUEUE = {queue: d.queue, jobs: d.jobs}; drawQueue();
+}
+async function initQueue(){
+  drawQueue();
+  try { await refreshQueue(); document.getElementById('qnote').textContent='Live queue data from local server.'; }
+  catch(e){ document.getElementById('qnote').textContent='Static snapshot — run `3dpm dashboard --serve` for live queue control.'; }
+}
+initQueue();
+
 cards();
 bars('byType', DATA.summary.by_type);
 bars('bySource', DATA.summary.by_source);
@@ -265,7 +316,14 @@ def _payload() -> dict:
     except Exception:
         q = {"total": 0, "by_state": {}, "due_now": 0}
     cat = load_catalog()
-    return {"summary": summary(store), "queue": q, "references": refs, "patterns": patterns,
+    try:
+        jobs = [{"job_id": j["job_id"], "ref_id": j["ref_id"], "state": j["state"],
+                 "attempts": j.get("attempts", 0), "last_error": j.get("last_error")}
+                for j in sorted(WorkQueue().jobs.values(), key=lambda x: x["job_id"])[:100]]
+    except Exception:
+        jobs = []
+    return {"summary": summary(store), "queue": q, "queue_jobs": jobs,
+            "references": refs, "patterns": patterns,
             "resources": cat.get("resources", []),
             "policy": {"hard_bans": cat.get("policy", {}).get("hard_bans", []),
                        "intake_questions": cat.get("policy", {}).get("user_intake_questions", [])}}

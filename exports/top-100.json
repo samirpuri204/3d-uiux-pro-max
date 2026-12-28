@@ -1,5 +1,23 @@
 [
   {
+    "id": "673dd8ee1e9f2ab0",
+    "title": "Three.js Journey",
+    "url": "https://threejs-journey.com/",
+    "host": "threejs-journey.com",
+    "reference_type": "website",
+    "source": "curated_studios",
+    "classification": "real-time-webgl",
+    "technical_confidence": "confirmed",
+    "stack": "three; webgl",
+    "categories": "experimental",
+    "visual_styles": "",
+    "quality_score": 79.0,
+    "quality_tier": "B",
+    "status": "analyzed",
+    "last_verified_at": "2026-12-28T16:26:43.418887+00:00",
+    "description": "Three.js Journey is Bruno Simon's online course for learning WebGL with Three.js, from a first scene to custom shaders. The site shows the curriculum as a stack of isometric rooms, one per chapter, filled with an arcade cabinet, a skateboard, a desk and plants, and the camera moves between them as you scroll. Next to each room sits its lesson list: 87 lessons and 116 hours across 9 chapters, covering lights, shadows, particles, physics, GLSL shaders, post-processing, Blender models and React Three Fiber. A WebGPU and TSL course adds 21 more lessons."
+  },
+  {
     "id": "cc9974dc3218b874",
     "title": "Hello Monday",
     "url": "https://www.hellomonday.com/",

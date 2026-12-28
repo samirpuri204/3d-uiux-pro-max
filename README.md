@@ -69,7 +69,7 @@ is packaged (`3dpm skill`).
 | `exports/` | CSV / JSON / top-100 / summary |
 | `dashboard/index.html` | Self-contained dashboard |
 | `design-system/` | Generated per-project document sets |
-| `tests/` | 164 tests |
+| `tests/` | 176 tests (+4 opt-in live) |
 | `docs/IMPLEMENTATION_REPORT.md` | What was built, verified numbers, limitations |
 | `docs/AUDIT_REPORT.md` | Audit: bugs found/fixed, security checks, remaining gaps |
 
@@ -99,6 +99,8 @@ galleries ──► discovery adapters ──► ReferenceStore (dedupe on canon
 gate       asset gate (context-aware): required / recommended / optional / n-a
 queue      resumable analysis queue: enqueue | run | status | retry | skip
 explore    bounded scroll/interaction exploration of one page (Playwright)
+validate   deterministic checks on a built site (a11y, console, mobile, slop)
+loop       build -> validate, repeated until pass / no improvement / limit
 cluster    derive evidence-backed pattern clusters from analysed DNA
 intake     ready-to-send message asking the user to upload assets
 plan       plan + MASTER.md, SCENE_PLAN.md, ASSETS.md, MOTION.md, PERFORMANCE.md, ANTI_SLOP.md, tokens
@@ -108,7 +110,7 @@ refs       search website references (type, tier, real-time filters)
 resource   search | list | pull | verify | policy | stats
 slop       scan generated code for placeholder 3D tells
 export     CSV / JSON / top-100 / summary
-dashboard  self-contained HTML dashboard
+dashboard  self-contained HTML dashboard (or --serve for live queue controls)
 stats      counts
 ingest     re-crawl discovery adapters (network)
 analyze    teardown + DNA + score with Chromium (network)

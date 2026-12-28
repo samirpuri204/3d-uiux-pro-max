@@ -106,6 +106,67 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def classify_motion(result: dict) -> dict:
+    """Turn one ExploreResult into conservative motion labels.
+
+    Labels are named after what was observed. Nothing here claims a camera
+    path, an axis, a duration or a coordinate.
+    """
+    st = result.get("structures") or {}
+    states = result.get("states") or []
+    steps = max(0, len(states) - 1)
+    changed = sum(1 for x in states[1:] if x.get("changed"))
+    ratio = (changed / steps) if steps else 0.0
+    canvas = bool(st.get("canvas_present"))
+    pinned = int(st.get("sticky") or 0)
+    drag = next((i for i in (result.get("interactions") or []) if i["type"] == "drag"), None)
+    last_state_sha = states[-1].get("sha") if states else None
+    drag_changed = bool(drag and last_state_sha and drag.get("sha") != last_state_sha)
+
+    labels: list[dict] = []
+    if pinned:
+        labels.append({"label": "pinned-scroll-sections", "confidence": "confirmed",
+                       "evidence": f"{pinned} element(s) computed position:sticky"})
+    if st.get("fixed"):
+        labels.append({"label": "fixed-overlay-layer", "confidence": "confirmed",
+                       "evidence": f"{st['fixed']} element(s) computed position:fixed"})
+    if canvas and pinned and ratio >= 0.4:
+        labels.append({"label": "scroll-scrubbed-canvas", "confidence": "probable",
+                       "evidence": f"canvas present, {pinned} sticky element(s), "
+                                   f"{changed}/{steps} scroll steps changed the frame"})
+    if canvas and drag_changed:
+        labels.append({"label": "pointer-responsive-canvas", "confidence": "probable",
+                       "evidence": "drag on canvas produced a different frame"})
+    if canvas and not pinned and ratio >= 0.6:
+        labels.append({"label": "scroll-reactive-canvas", "confidence": "probable",
+                       "evidence": f"{changed}/{steps} scroll steps changed a canvas page"})
+    if st.get("scroll_trigger") or st.get("lenis"):
+        labels.append({"label": "smooth-scroll-library", "confidence": "probable",
+                       "evidence": "ScrollTrigger" if st.get("scroll_trigger") else "lenis"})
+    if canvas:
+        labels.append({"label": "canvas-scene", "confidence": "confirmed",
+                       "evidence": "canvas element present"})
+
+    return {"labels": labels, "frame_changes": f"{changed}/{steps}",
+            "change_ratio": round(ratio, 2), "pinned_sections": pinned,
+            "canvas": canvas, "drag_changed_frame": drag_changed,
+            "note": "observations only; no camera coordinates or durations are claimed"}
+
+
+def compact(result: dict) -> dict:
+    """Small, storable summary of an exploration (no screenshot bytes)."""
+    motion = classify_motion(result)
+    return {"doc_height": result.get("doc_height"),
+            "states": [{"scroll_y": s_["scroll_y"], "changed": s_["changed"],
+                        "screenshot": s_["screenshot"]} for s_ in result.get("states", [])],
+            "interactions": [{"type": i["type"], "target": i["target"]}
+                             for i in result.get("interactions", [])],
+            "structures": result.get("structures"),
+            "motion": motion,
+            "errors": result.get("errors", []),
+            "stopped_early": result.get("stopped_early")}
+
+
 def explore(url: str, out_dir: str | Path | None = None,
             config: ExploreConfig | None = None, *, run_id: str | None = None) -> dict:
     """Explore one page. Returns a JSON-serialisable result dict."""
