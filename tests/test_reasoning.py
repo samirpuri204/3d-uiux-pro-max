@@ -28,9 +28,10 @@ def test_plan_without_assets_is_blocked():
     assert plan["status"] == "blocked-needs-assets"
     gate = plan["asset_gate"]
     assert gate["ready"] is False
-    assert {m["kind"] for m in gate["missing"]} == {"model", "image", "hdri", "font", "copy"}
+    # context-aware: a product brief blocks on model/hdri/font/copy, image is recommended
+    assert {m["slot"] for m in gate["missing"]} == {"model", "hdri", "font", "copy"}
     assert gate["intake_questions"]
-    assert "primitives" in gate["rule"]
+    assert "primitive" in gate["rule"]
 
 
 def test_plan_with_all_assets_is_ready():

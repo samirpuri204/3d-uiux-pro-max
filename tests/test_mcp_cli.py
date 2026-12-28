@@ -37,7 +37,9 @@ def test_mcp_call_asset_gate():
                                               "arguments": {"assets": []}}})
     payload = json.loads(r["result"]["content"][0]["text"])
     assert payload["ready"] is False
-    assert len(payload["missing"]) == 5
+    assert {m["slot"] for m in payload["missing"]} == {"font", "copy"}
+    assert any(s_["slot"] == "model" and s_["level"] == "recommended"
+               for s_ in payload["slots"])
 
 
 def test_mcp_call_search():

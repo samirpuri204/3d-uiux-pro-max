@@ -90,47 +90,19 @@ ASSET_SLOTS = [
 ]
 
 
-def asset_gate(supplied: list[dict] | None) -> dict:
-    """Decide whether the brief can be designed yet.
+def asset_gate(supplied: list | None = None, *, context: str | None = None,
+               brief: str | None = None) -> dict:
+    """Context-aware asset gate (see engine.gate).
 
-    ``supplied`` is a list of dicts like ``{"kind": "model", "name": "chair.glb"}``
-    (or plain strings). Anything not supplied is reported as missing with the
-    question to ask and the licensed fallback, so the agent never silently
-    substitutes a primitive.
+    ``context`` wins; otherwise the brief (and its classified product) decides
+    which slots are required, recommended, optional or not applicable.
     """
-    supplied = supplied or []
-    kinds: set[str] = set()
-    for item in supplied:
-        if isinstance(item, str):
-            kinds.add(item.lower())
-        elif isinstance(item, dict):
-            for key in ("kind", "type", "name", "path"):
-                v = item.get(key)
-                if isinstance(v, str):
-                    kinds.add(v.lower())
-    # treat a supplied path as satisfying the slot whose `needs` it matches
-    supplied_text = " ".join(kinds)
-
-    missing, satisfied = [], []
-    for slot in ASSET_SLOTS:
-        hit = any(need in supplied_text for need in slot["needs"])
-        (satisfied if hit else missing).append(
-            {"kind": slot["kind"], "label": slot["label"], "why": slot["why"],
-             **({} if hit else {"ask": slot["if_missing"]})})
-
-    from .assets import intake_questions
-    ready = not missing
-    return {
-        "ready": ready,
-        "status": "ready" if ready else "blocked-needs-assets",
-        "supplied": [m["kind"] for m in satisfied],
-        "missing": missing,
-        "intake_questions": intake_questions(),
-        "rule": ("Do not start scene or layout work until the hero model and the "
-                 "image/copy slots are answered. Never substitute default "
-                 "primitives (torus knot, icosahedron, sphere, moving circle) for "
-                 "a missing asset."),
-    }
+    from .gate import classify_context, evaluate_assets
+    ctx = context
+    if not ctx:
+        product = classify_brief(brief).get("product") if brief else None
+        ctx = classify_context(brief or "", product)
+    return evaluate_assets(list(supplied or []), ctx)
 
 
 def _flatten(value) -> str:
@@ -293,9 +265,10 @@ class ReasoningEngine:
         self.search = search or Search3D()
 
     def plan(self, brief: str, project_name: str | None = None,
-             assets: list[dict] | None = None) -> dict:
+             assets: list[dict] | None = None,
+             context: str | None = None) -> dict:
         intent = classify_brief(brief)
-        gate = asset_gate(assets)
+        gate = asset_gate(assets, context=context, brief=brief)
         kb = self.search.kb
         # product rule
         prod_rows = kb.patterns.get("product", [])

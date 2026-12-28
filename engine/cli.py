@@ -18,21 +18,29 @@ def _print_json(obj) -> None:
 def cmd_gate(args) -> int:
     from .reasoning import asset_gate
     assets = [{"path": a, "kind": a} for a in (args.assets or [])]
-    gate = asset_gate(assets)
+    gate = asset_gate(assets, context=getattr(args, "context", None),
+                      brief=getattr(args, "brief", None))
     if args.json:
         _print_json(gate)
         return 0 if gate["ready"] else 2
-    print(f"Asset gate: {gate['status'].upper()}")
-    print(f"Supplied: {', '.join(gate['supplied']) or '—'}")
+    print(f"Asset gate: {gate['status'].upper()}  (context: {gate['context']})")
+    print("")
+    for s_ in gate["slots"]:
+        mark = "ok" if s_["satisfied"] else ("MISSING" if s_["level"] == "required" else "absent")
+        print(f"  [{s_['level']:<16}] {s_['slot']:<10} {mark}")
+    for r in gate.get("rejected") or []:
+        print(f"  rejected: {r['asset']} — {r['reason']}")
     if gate["missing"]:
-        print("\nMissing — ask the user for these:")
+        print("\nBlocking — ask the user for:")
         for m in gate["missing"]:
             print(f"  • {m['label']}")
             print(f"      why: {m['why']}")
-            print(f"      ask: {m.get('ask', '')}")
         print("\nQuestions to send:")
         for q in gate["intake_questions"]:
             print(f"  - {q}")
+    if gate.get("missing_recommended"):
+        print("\nRecommended, not blocking: " +
+              ", ".join(m["label"] for m in gate["missing_recommended"]))
     print(f"\nRule: {gate['rule']}")
     return 0 if gate["ready"] else 2
 
@@ -47,7 +55,8 @@ def cmd_plan(args) -> int:
     from .reasoning import ReasoningEngine
     from .design_system import generate, slugify
     assets = [{"path": a, "kind": a} for a in (args.assets or [])]
-    plan = ReasoningEngine().plan(args.brief, args.name, assets=assets)
+    plan = ReasoningEngine().plan(args.brief, args.name, assets=assets,
+                                  context=getattr(args, "context", None))
     slug = args.slug or slugify(args.name or args.brief)
     out_dir = args.out or str(paths.output_root() / "design-system" / slug)
     written = generate(plan, out_dir, slug=slug, assets=assets, force=args.force)
@@ -62,7 +71,7 @@ def cmd_plan(args) -> int:
             print(f"  {k}")
     if plan["status"] != "ready":
         print("\nBLOCKED on assets. Missing: " +
-              ", ".join(m["kind"] for m in plan["asset_gate"]["missing"]))
+              ", ".join(m["slot"] for m in plan["asset_gate"]["missing"]))
         print("Ask the user, then re-run with --assets <files>.")
     return 0
 
@@ -284,6 +293,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("gate", help="asset gate")
     p.add_argument("--assets", nargs="*", default=[])
+    p.add_argument("--context", default=None)
+    p.add_argument("--brief", default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_gate)
 
@@ -298,6 +309,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--slug", default=None)
         p.add_argument("--assets", nargs="*", default=[])
         p.add_argument("--out", default=None)
+        p.add_argument("--context", default=None)
         p.add_argument("--force", action="store_true")
         p.add_argument("--json", action="store_true")
         p.set_defaults(func=cmd_plan if name == "plan" else cmd_docs)

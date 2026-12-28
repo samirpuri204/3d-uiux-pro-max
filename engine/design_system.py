@@ -247,15 +247,23 @@ def _master(plan: dict, tokens: dict, sections: list[dict]) -> str:
     L.append("## 0. Asset gate (read this first)")
     L.append("")
     if gate.get("ready"):
-        L.append(f"Assets supplied: **{', '.join(gate.get('supplied') or [])}**. "
+        L.append(f"Assets supplied: **{', '.join(x['slot'] for x in gate.get('supplied') or [])}**. "
                  "Proceed with scene work.")
     else:
         L.append("**BLOCKED — the brief has no assets yet.** Do not build a scene from "
                  "default primitives. Ask the user for the items below, then re-run "
                  "`3dpm plan --assets <files>`.")
         L.append("")
-        L.append(_table(["Missing", "Why it matters", "Ask / fallback"],
-                        [[m["label"], m["why"], m.get("ask", "")] for m in gate.get("missing", [])]))
+        L.append(f"Context: **{gate.get('context', 'generic')}** — "
+                 f"slots are graded required / recommended / optional / not-applicable.")
+        L.append("")
+        L.append(_table(["Blocking slot", "Level", "Why it matters"],
+                        [[m["label"], m.get("level", "required"), m["why"]]
+                         for m in gate.get("missing", [])]))
+        if gate.get("missing_recommended"):
+            L.append("")
+            L.append("Recommended, not blocking: " +
+                     ", ".join(m["label"] for m in gate["missing_recommended"]))
         L.append("")
         L.append("Intake questions:")
         for q in gate.get("intake_questions", []):
@@ -425,8 +433,9 @@ def _assets_doc(plan: dict, supplied: list[dict] | None) -> str:
     L.append("## Status")
     L.append("")
     L.append(f"- Gate: **{gate.get('status')}**")
-    L.append(f"- Supplied: {', '.join(gate.get('supplied') or []) or '—'}")
-    L.append(f"- Missing: {', '.join(m['kind'] for m in gate.get('missing') or []) or '—'}")
+    L.append(f"- Supplied: {', '.join(x['slot'] for x in gate.get('supplied') or []) or '—'}")
+    L.append(f"- Missing (blocking): {', '.join(m.get('slot', '?') for m in gate.get('missing') or []) or '—'}")
+    L.append(f"- Context: {gate.get('context', 'generic')}")
     L.append("")
     L.append("## Inventory")
     L.append("")
@@ -437,7 +446,12 @@ def _assets_doc(plan: dict, supplied: list[dict] | None) -> str:
                          item.get("source", "client-supplied"),
                          item.get("license", "client-owned"), "supplied"])
     for m in gate.get("missing") or []:
-        rows.append([m["kind"], "—", "—", "—", "MISSING"])
+        rows.append([m.get("slot", m.get("kind", "?")), "—", "—", "—",
+                     f"MISSING ({m.get('level', 'required')})"])
+    for m in gate.get("missing_recommended") or []:
+        rows.append([m.get("slot", "?"), "—", "—", "—", "recommended, absent"])
+    for r in gate.get("rejected") or []:
+        rows.append(["rejected", r.get("asset", "?"), "—", "—", r.get("reason", "placeholder")])
     L.append(_table(["Kind", "File", "Source", "Licence", "Status"], rows) if rows
              else "No assets recorded yet.")
     L.append("")
